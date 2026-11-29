@@ -1,8 +1,8 @@
 # Instance Wrangler Documentation Status
 
-> Last audited: November 26, 2026
+> Last audited: November 29, 2026
 > Docs version: 1.2.0 (branch `iw-docs-1.2`)
-> Addon version: **1.2.0** (branch `release-1.2.0-fixes`, commit `f646466`)
+> Addon version: **1.2.0** (branch `release-1.2.0-fixes`, commit `a315fb8`)
 
 This file tracks which pages are up to date and what still needs to be made.
 The text of every page matches the 1.2.0 addon; what remains is media.
@@ -15,8 +15,8 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 |---|---|---|---|
 | Version History | `iwversions.rst` | ✅ Up to date | 1.2.0 entry includes the release fixes |
 | Using the Addon | `usingtheaddon.rst` | ⚠️ Media missing | Preferences table screenshot (commented out) |
-| Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons. No GIF for include toggles or Set button modifier keys |
-| Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard. No GIF for Target Merge Mode |
+| Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
+| Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard, Make Child, MT consistency and target placement. No GIF for Target Merge Mode or Make Child |
 | Apply Transforms | `applytransforms.rst` | ⚠️ Media missing | Ctrl / Selective Reset GIF (commented out) |
 | Modifier Sync | `modifiersync.rst` | ✅ Up to date | |
 | Apply Modifiers | `applymodifiers.rst` | ✅ Up to date | |
@@ -45,6 +45,7 @@ Without a placeholder, add a new `.. figure::` (inside a `.. dropdown::` like th
 | Find Unlinked Duplicates in action | `findunlinked.rst` | `findunlinked_overview.gif` | Yes | High |
 | Find Unlinked Duplicates video | `findunlinked.rst` | YouTube embed | Yes | High |
 | Advanced Copy Target Merge Mode flow | `advancedcopy.rst` | `advancedcopy_targetmerge.gif` | No | High |
+| Advanced Copy Make Child | `advancedcopy.rst` | `advancedcopy_makechild.gif` | No | Medium |
 | Multi Transform include toggles (Pos/Rot/Scale) | `multitransform.rst` | `multitransform_includetoggles.gif` | No | High |
 | Set button modifier keys (Ctrl Get / Alt Reset) | `multitransform.rst` | `multitransform_modifierkeys.gif` | No | High |
 | Apply Transforms Ctrl (Selective Reset) | `applytransforms.rst` | `apply_transform_ctrl.gif` | Yes | Medium |

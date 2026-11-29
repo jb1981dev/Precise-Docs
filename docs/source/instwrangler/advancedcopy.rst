@@ -44,6 +44,7 @@ The **Merged Copy** operator creates a **single, clean, game-ready mesh** from a
 * All modifiers on source objects are permanently applied (baked) during the merge process.
 * Objects that cannot be converted to mesh — such as empties, lights, and cameras — are automatically excluded from the result.
 * The origin of the new merged object is determined by the active object's world-space location. If no valid active object exists, the origin is set to the center of the new mesh's bounding box.
+* Metaballs are merged like other objects: the copied metaballs form one surface of their own, without the originals' surface.
 
 .. dropdown:: Animation: Merged pivot
    :open:
@@ -58,7 +59,12 @@ The **Merged Copy** operator creates a **single, clean, game-ready mesh** from a
 Hierarchical Merge (H Merge)
 ----------------------------
 
-**H Merge** is a batch variant of `Merged Copy`_ designed to handle multiple hierarchies efficiently. When you select multiple hierarchy groups, it creates one merged mesh per top-level parent, using each root's name and world position to define the result.
+**H Merge** is a batch variant of `Merged Copy`_ designed to handle multiple hierarchies efficiently. When you select multiple hierarchy groups, it creates one merged mesh per top-level parent. Each result is named after its root. Its origin is the active object if that is part of the group, otherwise the root.
+
+A selected object belongs to the hierarchy of its highest selected ancestor, also when unselected objects sit in between, so a gap in the selection never splits a hierarchy into two results.
+
+.. note::
+   Each hierarchy is merged on its own. Metaballs in different hierarchies therefore become separate surfaces, even when they would fuse in the scene. Use **Merged Copy** to merge them into one surface.
 
 **Use case:** You have ten separate rig groups in your scene, each with dozens of bones and armor pieces. Select all, click **H Merge**, and get ten optimized proxy meshes — one per rig — ready for export.
 
@@ -122,18 +128,24 @@ When enabled, the Position, Rotation, and Scale values currently set in the **Mu
 * **ON (Default):** Transforms from the Multi Transform panel are applied. Only transform types that are **included** (via the Pos / Rot / Scale toggles) are applied — disabled types are left as-is.
 * **OFF:** The new objects are created at the exact location of the originals (or the merged pivot) without any additional transformation.
 
+The copies always come out as if you had first run **Multi Transform** on the originals and then copied them, in every copy mode and with every Multi Transform setting (**Relative**, **Active Leads**, **Bypass Children**):
+
+* **Without Active Leads:** each top-level copy is transformed around its own origin while its hierarchy is still intact, and its children follow. This happens before parents are cleared (Linked / Unlinked Copy) and before the pieces are joined (Merged Copy / H Merge).
+* **With Active Leads:** the active object's copy leads and the other copies move, orbit and scale with it, also when the active object is a child inside a copied hierarchy.
+* **Bypass Children off:** selected children get their own transform as well, on top of what they inherit from their parent, just like in Multi Transform.
+* **With a target:** the copy is placed on the target, so the top-level transform is not used. Child copies are still transformed (with Bypass Children off), so you can offset the copied children on the target.
+
 .. note::
-   For **Merged Copy**, the transform is applied to the final merged object as a whole — after all source objects have been joined. This means the merged mesh moves as one unit from its pivot point, rather than each source piece being positioned individually before joining.
+   Before 1.2, Merged Copy transformed the merged result as a whole after joining. It now transforms the pieces before joining, so the result matches Multi Transform. When you merge several separate objects with a rotation or scale, each now turns or scales around its own origin. Turn on **Active Leads** to transform them as one group around the active object.
 
 .. _hierarchy:
 
 Include Children
 ----------------
 
-When enabled, the operator will automatically expand your selection to include all (recursive) children of the objects you have selected before running.
+When enabled, the operator will automatically expand your selection to include all (recursive) children of every selected object before running.
 
-* **For Merged Copy:** Requires a selected active object to determine which children to select.
-* **For Linked Copy & Unlinked Copy:** Will find the children of all selected objects.
+With Include Children off, only the selected objects are copied. A selected child keeps its place in the copied hierarchy: its copy is parented to the copy of its highest selected ancestor, also when unselected objects sit in between, and keeps its position relative to it.
 
 .. dropdown:: Animation: Include Children
    :open:
@@ -156,8 +168,9 @@ Skip Active
 
 This option is useful when you want to use the active object as a reference point (pivot) for the operation, but do not want to duplicate the object itself.
 
-* **ON:** The active object is used to calculate the center of the operation, but is excluded from the final copies.
+* **ON:** The active object is used to calculate the center of the operation, but is excluded from the final copies. Only the active object is left out, in every mode — its parents and children are still copied.
     * **Parenting Behavior:** If **Skip Active** and `Include Children`_ are both enabled, the newly created copies will be automatically parented to the *original* active object.
+    * **H Merge:** only the hierarchy that holds the active object skips it; the other hierarchies are merged in full.
 * **OFF (Default):** The active object is treated as a normal part of the selection and is copied/merged along with everything else.
 
 .. note::
@@ -184,6 +197,22 @@ This toggle controls how parent-child relationships are handled for the newly cr
 
    *Toggling clear parents will either flatten or maintain a hierarchical structure on new copies.*
 
+.. note::
+   **Clear Parents** and `Make Child`_ are greyed out and not used when **Use Target** is on: the copies then take the target's place in its hierarchy.
+
+.. _Make Child:
+
+Make Child
+----------
+
+Parents each new copy to the object it was copied from. The copy doesn't move, and its Location, Rotation and Scale values don't change. This is handy for building up a structure step by step, or for keeping variations together with their source in the Outliner.
+
+* **For Linked Copy & Unlinked Copy**:
+    * **Clear Parents OFF:** only the top-level copies are parented to their originals; the rest of each copied hierarchy comes along as their children.
+    * **Clear Parents ON:** every copy becomes a direct child of its own original.
+* **For Merged Copy & H Merge**: the merged result is parented to the active object (H Merge: the active object in its group, otherwise the group's root).
+
+**Off** by default. Not used with a target.
 .. _modifiers:
 
 Modifiers & Booleans
@@ -233,6 +262,13 @@ When targeting is enabled, three target mode icons appear:
 * **Select Icon** — **Selection** mode (left)
 * **Eyedropper** — **Manual (Set Target)** mode (center)
 * **Magnifying Glass** — **Find** mode (right)
+
+**What is copied and where it lands** (all three target modes):
+
+* **Source:** the active object's hierarchy — the root of its selected hierarchy, plus the selected objects below it (with `Include Children`_, all objects below it).
+* **Placement:** the copy of the **active object** lands on the target, and the rest of the copied hierarchy keeps its offset from it. If the active object is the root, the root lands on the target; if it is a child, that child lands on the target.
+* **Target's children:** whenever children are copied, the target's own children are replaced by them. When only the root is copied, the target keeps its children (see `Replace Parents`_).
+* **Apply Multi Transform** stays available with a target and transforms the copied children (see `Apply Multi Transform`_).
 
 Selection Target
 ^^^^^^^^^^^^^^^^
@@ -334,7 +370,8 @@ Replace Parents
 
 Swap an existing parent object for a new copy while keeping its children in place.
 Enable **Use Target**, set the source and target, and run **Linked Copy** or
-**Unlinked Copy** with `Include Children`_ **off**. The target parent is replaced by
+**Unlinked Copy** with `Include Children`_ **off** and only the source parent selected (no
+selected children). The target parent is replaced by
 a copy of the source, and the target's original children are automatically
 re-parented to the new object with their world transforms preserved.
 

@@ -14,7 +14,8 @@ Multi Transform
 * **Include toggles (Pos / Rot / Scale):** Control which transform types are affected by **Set All** and Advanced Copy's **Apply Multi Transform**.
 * **Modifier keys on Set buttons:** :kbd:`Ctrl` reads the active object's transform into the value fields. :kbd:`Alt` resets the selected objects' transforms, to the world origin or (with **Relative** on) to their parent.
 * **Modifier keys on axis/column toggles:** :kbd:`Shift` rounds, :kbd:`Ctrl` inverts (sign flip), :kbd:`Alt` resets the associated values.
-* **Bypass Children toggle:** When a parent and its children are both selected, Set only transforms the parent and the children follow it. On by default; an icon button next to Active Leads turns it off.
+* **Bypass Children toggle:** When a parent and its children are both selected, Set only transforms the parent and the children follow it. On by default; an icon button next to Active Leads turns it off. With it off, Absolute position puts every selected object on the world coordinate, children included.
+* **Active Leads with a nested active object:** the active object leads also when it is a child of another selected object.
 * **Right-click menus on the buttons:** The Set buttons (Get / Reset) and the X / Y / Z and Pos / Rot / Scale toggles (Round / Invert / Reset) offer their modifier-key functions in their right-click menu, with the key shown.
 * **Redo / F9 panel:** Axis toggles, include toggles, and values are now recorded for post-run adjustment.
 
@@ -28,6 +29,13 @@ Advanced Copy
 * **Redo / F9 panel:** All Advanced Copy settings are now recorded for post-run adjustment.
 * **Wildcard repetition prevention:** Duplicate prefixes or suffixes in the resolved name are automatically dropped.
 * **Skip Active guard:** When Skip Active would leave nothing to copy, a confirmation offers to run the copy with Skip Active turned off.
+* **Make Child (new):** Parents each new copy to the object it was copied from, without moving it. With Clear Parents, every copy becomes a direct child of its own original; merged results go under the active object.
+* **Consistent Multi Transform:** In every copy mode, the copies now come out as if Multi Transform had been run on the originals before copying, including Active Leads and Bypass Children. Merged Copy now transforms the pieces before joining instead of the merged result afterwards.
+* **Apply Multi Transform with a target:** No longer greyed out; it transforms the copied children while the copy sits on the target.
+* **Placement on targets:** The active object's copy is what lands on the target, in every target mode. Targeted copies take the whole selected hierarchy of the active object as the source.
+* **Selection gaps:** A selected object whose parent isn't selected is copied as part of the hierarchy of its highest selected ancestor, in every mode.
+* **H Merge:** The origin of each result is the active object if it is in that group (the root still gives the name). Skip Active only leaves out the active object, instead of every group's root.
+* **Faster Merged Copy and H Merge:** About twice as fast on heavy scenes, so repeating them (:kbd:`Shift+R`) is smoother. The results are the same.
 
 Apply Transforms
 ^^^^^^^^^^^^^^^^
@@ -75,6 +83,8 @@ Fixes
 * **Include Children with a target** is much faster on large scenes (100 targets with 20 children: seconds instead of minutes). Children that share a mesh keep sharing one new mesh in unlinked copies, like :kbd:`Shift+D`.
 * **Linked / Unlinked / Merged Copy** name each copy after its own original, also when objects are in several collections (before, names like ``*_copy`` could be swapped between copies).
 * **Manual target** stays set when it is renamed, after a target copy, and after undoing one.
+* **Copying onto a non-mesh manual target** could crash Blender afterwards; fixed.
+* **Merged Copy and H Merge with metaballs** no longer fail with an error. The copied metaballs form their own surface and no leftover metaball data is kept.
 * **Apply Transforms** returns to Local View after applying, instead of leaving it.
 * **Cycle Data** now cycles NURBS curves (e.g. *Path*) together with other curves instead of with surfaces.
 * **Cycle Data** and **Deep Delete** support Grease Pencil objects in Blender 4.3–4.5.

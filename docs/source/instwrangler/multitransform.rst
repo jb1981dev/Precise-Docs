@@ -59,6 +59,12 @@ Get and Reset are also in each Set button's right-click menu — see `Right-Clic
 .. note::
    When a parent and its children are both selected, **Set** only transforms the parent by default; the children follow it. Turn off the **Bypass Children** toggle (icon button next to Active Leads) to transform the selected children as well. **Reset** resets every selected object, parents first.
 
+With **Bypass Children** off (and Active Leads off — see `Active Leads Mode`_ for that case), the selected children are handled parents first:
+
+* **Relative:** each child gets the change on top of what it inherits from its parent.
+* **Absolute position:** every selected object is put on the entered world coordinate, children included.
+* **Absolute rotation and scale:** each object's own values are set. For a child these are relative to its parent, so it ends up with its parent's rotation or scale plus the entered values.
+
 Toggle Buttons
 --------------
 
@@ -161,7 +167,9 @@ Enabling **Active Leads** makes the **active object** the pivot point for the en
 **Relative Toggle:** offers a lot of flexibility in Active Leads mode.
 
 * **Relative Mode Off (Absolute Mode):** You are setting an **absolute target** for the leader, and the followers will arrange themselves around it.
-* **Relative Mode On:** In this mode, the UI values represent an **incremental change** that is applied to the active object, and the followers move with it in a parented fashion with each click.	
+* **Relative Mode On:** In this mode, the UI values represent an **incremental change** that is applied to the active object, and the followers move with it in a parented fashion with each click.
+
+**Parents and children:** The active object can also be a child whose selected parent would normally be bypassed. It still leads: the change is worked out from the active object and applied to its selected parents, and it comes along with them. With **Bypass Children** off in Relative mode, the selected children get the change on top of what they inherit, the active object included. In Absolute mode, Bypass Children makes no difference: the active object lands on the values and the rest follows.
 
 .. dropdown:: Animations: Active Leads
    :open:
