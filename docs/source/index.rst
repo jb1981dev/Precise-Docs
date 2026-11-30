@@ -16,6 +16,10 @@ Addon Projects:
 
 Instance Wrangler is an addon for Blender which assists the user in managing instances and copies in complex scenes. 
 
+To purchase our addons, visit our store via: `links.precisetools.org <https://links.precisetools.org>`_
+
+For more information about Precise Tools, check out our website: `precisetools.org <https://www.precisetools.org>`_
+
 More addons to follow soon!
 
 
