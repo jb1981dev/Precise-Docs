@@ -58,6 +58,8 @@ Without a placeholder, add a new `.. figure::` (inside a `.. dropdown::` like th
 
 - Every addon change that alters behaviour described in the docs needs a docs change on the
   addon's docs branch, and a line in the version's entry in `iwversions.rst` (bug fixes under **Fixes**).
+- Every addon change gets its own version number (see "Versioning" in the addon's `DEVELOPMENT.md`),
+  so each version from 1.2.1 on gets its own entry in `iwversions.rst`.
 - Site-wide changes (CSS, `conf.py`, root `index.rst`) go on `main` first, then `main` is merged
   into `iw-docs-1.2` and `GAT_Release`.
 - A new page goes in two places in `instwrangler/index.rst`: the hidden toctree (sidebar) and the
