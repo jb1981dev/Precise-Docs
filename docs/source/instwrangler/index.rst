@@ -25,6 +25,7 @@ About Instance Wrangler
 * :doc:`multitransform`
 * :doc:`advancedcopy`
 
+  * :doc:`targeting`
   * :doc:`acdemos`
 
 * :doc:`instancemanagement`

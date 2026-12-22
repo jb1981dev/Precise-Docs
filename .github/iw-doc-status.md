@@ -16,8 +16,9 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 | Version History | `iwversions.rst` | ✅ Up to date | 1.2.0 entry includes the release fixes |
 | Getting Started | `usingtheaddon.rst` | ✅ Up to date | Extension install, updating, access points (header toolbar shown in `user_interface.gif`), preferences with Toolset Management image |
 | Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
-| Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard, Make Child, MT consistency and target placement. No GIF for Target Merge Mode or Make Child |
-| Advanced Copy Demos | `acdemos.rst` | ✅ Up to date | 16 demo videos with thumbnails and descriptions in two groups (Multi Transform Patterns, Target Mode) |
+| Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Beginner page: operators, merge options, common settings (Apply MT details in a dropdown), naming, collection, next steps. No GIF for Make Child |
+| Targeting | `targeting.rst` | ⚠️ Media missing | Child of Advanced Copy: how targeting works, Selection / Set / Find target, Special Ops, with the 7 Target Mode videos. No GIF for Target Merge Mode |
+| Multi Transform Patterns | `acdemos.rst` | ✅ Up to date | Child of Advanced Copy: 9 pattern videos with thumbnails and descriptions |
 | Instance Management | `instancemanagement.rst` | ✅ Up to date | Category page: panel image, description, links to its 10 tool pages (nested in the sidebar) |
 | Data Ops | `dataops.rst` | ✅ Up to date | Category page: panel image, description, links to its 4 tool pages (nested in the sidebar) |
 | Apply Transforms | `applytransforms.rst` | ⚠️ Media missing | Ctrl / Selective Reset GIF (commented out) |
@@ -47,7 +48,7 @@ Without a placeholder, add a new `.. figure::` (inside a `.. dropdown::` like th
 |---|---|---|---|---|
 | Find Unlinked Duplicates in action | `findunlinked.rst` | `findunlinked_overview.gif` | Yes | High |
 | Find Unlinked Duplicates video | `findunlinked.rst` | YouTube embed | Yes | High |
-| Advanced Copy Target Merge Mode flow | `advancedcopy.rst` | `advancedcopy_targetmerge.gif` | No | High |
+| Advanced Copy Target Merge Mode flow | `targeting.rst` | `advancedcopy_targetmerge.gif` | No | High |
 | Advanced Copy Make Child | `advancedcopy.rst` | `advancedcopy_makechild.gif` | No | Medium |
 | Multi Transform include toggles (Pos/Rot/Scale) | `multitransform.rst` | `multitransform_includetoggles.gif` | No | High |
 | Set button modifier keys (Ctrl Get / Alt Reset) | `multitransform.rst` | `multitransform_modifierkeys.gif` | No | High |

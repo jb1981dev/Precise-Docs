@@ -15,7 +15,7 @@ The **Advanced Copy** toolkit provides four powerful operators for creating and 
 * **Merged Copy** — creates a single, new game-ready mesh from a selection of multiple objects by joining and applying modifiers.
 * **H Merge** — (Hierarchical Merge) batch operation that creates one merged mesh per top-level parent in the selection.
 
-All four operators share a set of common options for controlling `transformation`_, `targeting`_, `Naming`_, `hierarchy`_, and `Target Collection`_.
+All four operators share a set of common options for controlling `transformation`_, `Naming`_, `hierarchy`_ and `Target Collection`_, and can replace existing objects with :ref:`targeting`.
 
 .. The clear makes the video start below the panel image instead of next to it.
 .. raw:: html
@@ -24,7 +24,7 @@ All four operators share a set of common options for controlling `transformation
    <iframe width="700" height="395" src="https://www.youtube.com/embed/qatFMOQRPq0?si=e2IZhFL9TTKon3Xk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 .. tip::
-   **Demo videos:** :ref:`acdemos` shows Advanced Copy in action — :ref:`patterns built with Multi Transform <acdemos-patterns>` and every :ref:`Target Mode <acdemos-targetmode>`.
+   **Demo videos:** :ref:`acdemos-patterns` shows patterns built with Multi Transform, and :ref:`targeting` has a video for each target mode.
 
 .. dropdown:: Animation: Overview
    :open:
@@ -34,10 +34,11 @@ All four operators share a set of common options for controlling `transformation
 
    *Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.*
 
-.. Sidebar: the demo page is a child of this page.
+.. Sidebar: Targeting and the demo page are children of this page.
 .. toctree::
    :hidden:
 
+   targeting
    acdemos
 
 Core Operators
@@ -49,7 +50,7 @@ Linked Copy & Unlinked Copy
 * **Linked Copy** creates new **linked duplicates** (:kbd:`Alt+D` instances) of your selection. It is a non-destructive way to create more instances while keeping them linked to the same underlying object data.
 * **Unlinked Copy** creates new **unlinked duplicates** (:kbd:`Shift+D` copies) of your selection. These are simple duplicates which are no longer related to their originals.
 
-Both operators support `targeting`_, `Naming`_, and `hierarchy`_ options — see the  `Common Settings`_ section below.
+Both operators support :ref:`targeting`, `Naming`_, and `hierarchy`_ options — see the  `Common Settings`_ section below.
 
 Merged Copy
 -----------
@@ -173,15 +174,17 @@ When enabled, the Position, Rotation, and Scale values currently set in the **Mu
 * **ON (Default):** Transforms from the Multi Transform panel are applied. Only transform types that are **included** (via the Pos / Rot / Scale toggles) are applied — disabled types are left as-is.
 * **OFF:** The new objects are created at the exact location of the originals (or the merged pivot) without any additional transformation.
 
-The copies always come out as if you had first run **Multi Transform** on the originals and then copied them, in every copy mode and with every Multi Transform setting (**Relative**, **Active Leads**, **Bypass Children**):
+.. dropdown:: Details: how the copies are transformed
 
-* **Without Active Leads:** each top-level copy is transformed around its own origin while its hierarchy is still intact, and its children follow. This happens before parents are cleared (Linked / Unlinked Copy) and before the pieces are joined (Merged Copy / H Merge).
-* **With Active Leads:** the active object's copy leads and the other copies move, orbit and scale with it, also when the active object is a child inside a copied hierarchy.
-* **Bypass Children off:** selected children get their own transform as well, on top of what they inherit from their parent, just like in Multi Transform.
-* **With a target:** the copy is placed on the target, so the top-level transform is not used. Child copies are still transformed (with Bypass Children off), so you can offset the copied children on the target.
+   The copies always come out as if you had first run **Multi Transform** on the originals and then copied them, in every copy mode and with every Multi Transform setting (**Relative**, **Active Leads**, **Bypass Children**):
 
-.. note::
-   Before 1.2, Merged Copy transformed the merged result as a whole after joining. It now transforms the pieces before joining, so the result matches Multi Transform. When you merge several separate objects with a rotation or scale, each now turns or scales around its own origin. Turn on **Active Leads** to transform them as one group around the active object.
+   * **Without Active Leads:** each top-level copy is transformed around its own origin while its hierarchy is still intact, and its children follow. This happens before parents are cleared (Linked / Unlinked Copy) and before the pieces are joined (Merged Copy / H Merge).
+   * **With Active Leads:** the active object's copy leads and the other copies move, orbit and scale with it, also when the active object is a child inside a copied hierarchy.
+   * **Bypass Children off:** selected children get their own transform as well, on top of what they inherit from their parent, just like in Multi Transform.
+   * **With a target:** the copy is placed on the target, so the top-level transform is not used. Child copies are still transformed (with Bypass Children off), so you can offset the copied children on the target.
+
+   .. note::
+      Before 1.2, Merged Copy transformed the merged result as a whole after joining. It now transforms the pieces before joining, so the result matches Multi Transform. When you merge several separate objects with a rotation or scale, each now turns or scales around its own origin. Turn on **Active Leads** to transform them as one group around the active object.
 
 **See it in action:** :ref:`acdemos-patterns` — spirals, wings and other patterns built by repeating a copy with Apply Multi Transform.
 
@@ -210,6 +213,8 @@ This toggle controls the final selection state after the operation is complete.
 * **ON (Default):** The newly created object(s) will be selected.
 * **OFF:** The original selection will be restored.
 
+.. _Skip Active:
+
 Skip Active
 -----------
 
@@ -222,6 +227,8 @@ This option is useful when you want to use the active object as a reference poin
 
 .. note::
    If **Skip Active** is on and the active object is the only thing that would be copied (it is the only selected object, and `Include Children`_ is off or it has no children), the copy would be empty. Instead of creating nothing, a confirmation appears: **Disable & Continue** runs the copy with Skip Active turned off for that run.
+
+.. _Clear Parents:
 
 Clear Parents
 -------------
@@ -290,178 +297,10 @@ merges stay correct:
    object-level modifiers need managing — the rest follows the new data-block
    automatically.
 
-Target Settings
-===============
+Naming and Collection
+=====================
 
-Target Settings allow you how the new copies or merged meshes are placed in the scene, whether they replace existing objects, which collection they go in to and how the objects are named. These settings work together to give you precise control over the final result of your copy or merge operation.
-
-.. _targeting:
-
-Target Mode
------------
-
-**Targeting** allows you to place or merge copies into an existing object or selection instead of creating entirely new objects at the source location.
-
-The **Use Target** toggle (checkbox) enables or disables targeting. When disabled, all copy operations work directly on the selection without any target object.
-
-When targeting is enabled, three target mode icons appear:
-
-* **Select Icon** — **Selection** mode (left)
-* **Eyedropper** — **Manual (Set Target)** mode (center)
-* **Magnifying Glass** — **Find** mode (right)
-
-**What is copied and where it lands** (all three target modes):
-
-* **Source:** the active object's hierarchy — the root of its selected hierarchy, plus the selected objects below it (with `Include Children`_, all objects below it).
-* **Placement:** the copy of the **active object** lands on the target, and the rest of the copied hierarchy keeps its offset from it. If the active object is the root, the root lands on the target; if it is a child, that child lands on the target.
-* **Target's children:** whenever children are copied, the target's own children are replaced by them. When only the root is copied, the target keeps its children (see `Replace Parents`_).
-* **Apply Multi Transform** stays available with a target and transforms the copied children (see `Apply Multi Transform`_).
-
-**See it in action:** :ref:`acdemos-targetmode` — a video for each target mode and the Special Ops.
-
-Selection Target
-^^^^^^^^^^^^^^^^
-
-In **Selection** target mode, the active object's hierarchy is treated as the **source**; all other selected hierarchies are treated as **targets**. Select multiple separate hierarchies, keep one as the active object, and run the copy operation — the result replaces each target hierarchy in-place at its position.
-
-**Per-Operator Behavior:**
-
-* **Linked Copy:** Creates a new linked copy of the source. Each target hierarchy is removed and replaced with that copy at the target's position, rotation, and scale.
-* **Unlinked Copy:** Creates a new unlinked copy of the source. Each target hierarchy is removed and replaced with that copy.
-* **Merged Copy:** **Not available** in this mode. Use `H Merge`_ instead.
-* **H Merge:** The source hierarchy is preserved (not merged). A merged copy of the source is created and placed at each target's world position; the source hierarchy remains in place.
-
-**Self-target:** If only one hierarchy is selected (no other targets), the selection is treated as a self-target:
-
-* **Linked/Unlinked Copy:** Same as `Find Target (Search)`_ with an empty search — all other instances sharing the source's data-block are replaced with new copies and children. Only other instances are affected; the source object itself is unchanged. Be careful when using Unlinked copy, as this will update other instances but will do so as unlinked copies, essentially breaking the link.
-* **H Merge:** A destructive self-merge. The selected hierarchy is permanently replaced with a merged copy. If `Skip Active`_ is enabled, the root object is preserved and its children are replaced with the merged result as a new child. When `Skip Active`_ is off, the root itself is replaced with the merged mesh data.
-
-**Use cases:**
-
-* *Linked Copy:* You have a modular shelf hierarchy and placeholder hierarchies scattered around your scene marking where it should appear. Make the shelf the active object, select all the placeholders, and run **Linked Copy** with Selection Target — each placeholder is replaced with a linked instance of the shelf at its exact position.
-
-* *H Merge:* You have a detailed vehicle hierarchy and marker hierarchies placed where a merged proxy should go. Make the vehicle the active object, select all the markers, and run **H Merge** with Selection Target — a merged proxy is placed at each marker's position while the original assembly stays intact.
-
-**See it in action:** :ref:`acdemo-selection`
-
-Manual Target (Set Target)
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Before running a copy operation, click the **Set Target** button (or eyedropper icon) to store the currently active object as the target. Once set, the button shows **T: {object name}** and an **X** button to clear the target.
-
-The target stays set when you rename it, and after a copy it points at the object that replaced it, so you can copy to the same target again. Undoing a copy brings the original target back into the slot. Deleting the target clears it.
-
-**For Linked Copy and Unlinked Copy:**
-
-The stored target object is **removed** from the scene. A new duplicate of the source is created and placed at the target's world position, inheriting its parent relationship.
-
-If the target is the **same object as the source** (self-target), the operator will replace every other instance in the scene sharing the source's data-block with a fresh copy of the source. This syncs all linked instances at once.
-
-**For Merged Copy:**
-
-The merged mesh **data-block** is swapped into the target object. The target itself is not moved or removed — only its mesh data is replaced. All other objects in the scene sharing that same data-block are automatically updated to use the new mesh, in-place without moving or renaming.
-
-**For H Merge:**
-
-Not supported. The operator cancels with a warning when a manual target is set.
-
-**Use cases:**
-
-* Replace a specific object in-place with a copy of the source (Linked/Unlinked Copy).
-* Update a game-ready proxy mesh in-place: adjust your source objects, re-merge into the existing target, and all instances instantly reflect the new geometry (Merged Copy).
-
-.. note::
-   The redo/F9 panel is not compatible when a manual target is set. Settings are read from the last values set in the sidebar or popup. `Clear Parents`_ has no effect in this mode. The **Name** field controls the name of the replaced data-block (wildcard ``*`` is supported).
-
-**See it in action:** :ref:`acdemo-set`
-
-Find Target (Search)
-^^^^^^^^^^^^^^^^^^^^
-
-In **Find** mode, the operator searches for a target object by name or pattern. The **Search** field lets you specify what to look for. Two small buttons next to the search field — ``*`` and ``%`` — insert the corresponding wildcard tokens, each with a descriptive tooltip explaining its behavior.
-
-**Per-Operator Behavior:**
-
-Linked Copy
-   Replaces each found object with a linked copy of the source at its position. With an empty search, all other objects in the scene sharing the source's data-block are targeted.
-
-Unlinked Copy
-   Replaces the found object with an unlinked copy of the source at its position. With an empty search, the source object's own name is used as the search term.
-
-Merged Copy
-   With an empty search, uses the resolved output name (e.g. ``SourceName_Merged``) as the search term. For mesh targets: swaps the merged data-block into all objects sharing the old one (all updated in-place). For non-mesh targets: the target object is replaced with a new mesh object.
-
-H Merge
-   Per hierarchy group, each group independently searches for a target by the root's name and swaps the merged data-block into all matching instances.
-
-**Search Syntax:**
-
-* **Exact Name:** Enter the exact name of an object (case-insensitive partial match).
-* **Wildcard** ``*`` **:** Use ``*`` as a placeholder for the source object's name. For example, ``*_LOD0`` finds the LOD0 version of each object (e.g., ``Cube_LOD0`` when source is ``Cube``).
-* **Wildcard** ``%`` **:** Use ``%`` as a placeholder for any sequence of characters. For example, ``Prop_%`` finds ``Prop_Cube``, ``Prop_001``, ``Prop_Rock``, etc.
-
-**Multi-Group Handling:** When you have multiple hierarchy groups selected, each group targets independently — each root searches for its own target based on its name. This enables merging or replacing multiple hierarchies in one operation:
-
-* **Linked Copy** and **Unlinked Copy** apply Find Target per group — each root searches independently for its own target (e.g., ``Cube`` finds ``Cube_Target``, ``Sphere`` finds ``Sphere_Target``).
-* **H Merge** also applies per group — each hierarchy group's merged result targets independently.
-
-**Use cases:**
-
-* You updated a spaceship asset by adding child objects to the original, but the other instances in your scene don't reflect those changes. Leave the search empty and run **Linked Copy** with Find Target — all other objects sharing the same data-block are replaced with fresh linked copies of the updated source.
-* Use a name pattern to replace multiple scene objects with a merged copy of your source in one click — useful for pushing a merged result into a set of existing placeholders.
-* You have 10 assembled spaceships and matching placeholder meshes named ``Spaceship1_LOD0``, ``Spaceship2_LOD0``, etc. Select all 10 assemblies, run **H Merge** with Find Target, and enter ``*_LOD0`` as the search pattern — each assembly is merged and placed at its corresponding placeholder in one operation.
-
-**See it in action:** :ref:`acdemo-find-basics`, :ref:`acdemo-find-adv` and :ref:`acdemo-sync` (keeping instanced groups in sync).
-
-.. _Special Ops:
-
-Special Ops
------------
-
-Recipes built on top of the targeting options above.
-
-Replace Parents
-^^^^^^^^^^^^^^^
-
-Swap an existing parent object for a new copy while keeping its children in place.
-Enable **Use Target**, set the source and target, and run **Linked Copy** or
-**Unlinked Copy** with `Include Children`_ **off** and only the source parent selected (no
-selected children). The target parent is replaced by
-a copy of the source, and the target's original children are automatically
-re-parented to the new object with their world transforms preserved.
-
-* *Example:* You've re-modeled a landing-gear strut. Set the new strut as the source
-  and the old strut as the target, then run **Linked Copy** — every wheel and door
-  parented to the old strut is now parented to the new one without moving.
-
-Replace Children
-^^^^^^^^^^^^^^^^
-
-Update the children of a target hierarchy while keeping its parent. Enable
-**Use Target**, set the source and target, and run **Linked Copy** or **Unlinked
-Copy** with `Skip Active`_ and `Include Children`_ **on**. The target parent stays in
-place while its children are removed and rebuilt from the source's children.
-
-* *Example:* You've added armor plates and greebles to your source rig. Point the
-  source at your other rigs and run **Linked Copy** with `Skip Active`_ and `Include
-  Children`_ on — each target keeps its root, but its children are replaced with
-  duplicates of the updated source's children.
-
-Destructive Merge
-^^^^^^^^^^^^^^^^^
-
-Collapse a hierarchy into a single, game-ready mesh that replaces the original. Run
-**Merged Copy** (or **H Merge** per hierarchy) with **Use Target** enabled and a mesh
-target set: the target's data-block is swapped for the merged result, and every
-object sharing that data-block updates in place. The original multi-object hierarchy
-is reduced to one mesh with all modifiers baked.
-
-* *Example:* You have a detailed character assembly and matching proxy placeholders.
-  Select the assembly, set a placeholder as the target, and run **Merged Copy** — the
-  placeholder becomes a single merged proxy, and every other instance of that
-  placeholder updates at once.
-
-**See it in action:** :ref:`acdemo-advops-1` and :ref:`acdemo-advops-2`
+Two settings decide what the new objects are called and which collection they go into.
 
 Naming
 ------
@@ -480,8 +319,6 @@ The **Name** field controls how newly created objects are named. Enable the **Se
 
 .. note::
    If a wildcard pattern's prefix or suffix is already present in the source name, the duplicate part is automatically dropped and Smart Numbering is applied instead — preventing names like ``New_New_Cube`` (from ``New_*`` on ``New_Cube``) or ``Cube_02_01`` (from ``*_01`` on ``Cube_02``).
-
-* **Manual Target mode (Merged Copy):** The Name field applies to the replaced data-block rather than a new object. Wildcard ``*`` is supported. If left empty, the data-block keeps its original name.
 
 .. dropdown:: Animation: Naming
    :open:
@@ -511,3 +348,9 @@ The **Collection** checkbox and dropdown control which collection the newly crea
       :align: left
 
    *You can target collections for the new copies or handle it automatically in a reliable way.*
+
+Next Steps
+==========
+
+* :doc:`targeting` — replace existing objects with copies of your selection: by selection, a set target or a name search, with a demo video for each.
+* :doc:`acdemos` — spirals, wings and other patterns built by repeating a copy with Apply Multi Transform.
