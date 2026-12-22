@@ -104,6 +104,9 @@ These controls appear on the same row and control how merged meshes handle their
 **Unify Normals** |icon_normals|
     When enabled, recalculates the normals of the final mesh to all point outwards. Useful for ensuring consistent shading before export (though Blender's recalculation is not always perfectly reliable — verify results).
 
+**Apply Rotation & Scale** |icon_rotscale|
+    When enabled (default), the rotation and scale of every source object are baked into the merged mesh before joining, so the result has clean transforms: a rotation of 0° and a scale of 1. When disabled, the merged mesh takes on the rotation and scale of the active object instead. The position is not affected either way.
+
 **Keep Target Modifiers** |icon_modifiers|
     When enabled, if a target object is used, any modifiers on the target are preserved and applied on top of the merged result. This allows you to maintain non-destructive modifier setups on the target while still updating the underlying mesh with new merged geometry.    
 
@@ -119,6 +122,10 @@ These controls appear on the same row and control how merged meshes handle their
    :width: 30px
    :align: middle
 .. |icon_normals| image:: images/Icon_Normals.png
+   :height: 30px
+   :width: 30px
+   :align: middle
+.. |icon_rotscale| image:: images/Icon_ApplyTransforms.png
    :height: 30px
    :width: 30px
    :align: middle
