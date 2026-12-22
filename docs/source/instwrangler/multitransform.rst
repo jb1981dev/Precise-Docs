@@ -9,6 +9,10 @@ The panel is organized into a grid layout, with each row corresponding to a tran
 
    <iframe width="700" height="395" src="https://www.youtube.com/embed/TcjOvJjajvQ?si=HoJK9LkZfPZ27_8A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
+.. tip::
+   **Demo videos:** :ref:`acdemos-patterns` shows spirals, wings and other patterns made by repeating an
+   :doc:`advancedcopy` with **Apply Multi Transform**.
+
 UI Controls Explained
 -----------------------
 
@@ -170,6 +174,8 @@ Enabling **Active Leads** makes the **active object** the pivot point for the en
 * **Relative Mode On:** In this mode, the UI values represent an **incremental change** that is applied to the active object, and the followers move with it in a parented fashion with each click.
 
 **Parents and children:** The active object can also be a child whose selected parent would normally be bypassed. It still leads: the change is worked out from the active object and applied to its selected parents, and it comes along with them. With **Bypass Children** off in Relative mode, the selected children get the change on top of what they inherit, the active object included. In Absolute mode, Bypass Children makes no difference: the active object lands on the values and the rest follows.
+
+**See it in action:** several demos in :ref:`acdemos-patterns` use Active Leads to twist copies around a helper object.
 
 .. dropdown:: Animations: Active Leads
    :open:

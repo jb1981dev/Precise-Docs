@@ -15,6 +15,9 @@ The **Advanced Copy** toolkit provides four powerful operators for creating and 
 
 All four operators share a set of common options for controlling `transformation`_, `targeting`_, `Naming`_, `hierarchy`_, and `Target Collection`_.
 
+.. tip::
+   **Demo videos:** :ref:`acdemos` shows Advanced Copy in action — :ref:`patterns built with Multi Transform <acdemos-patterns>` and every :ref:`Target Mode <acdemos-targetmode>`.
+
 .. dropdown:: Animation: Overview
    :open:
 
@@ -137,6 +140,8 @@ The copies always come out as if you had first run **Multi Transform** on the or
 
 .. note::
    Before 1.2, Merged Copy transformed the merged result as a whole after joining. It now transforms the pieces before joining, so the result matches Multi Transform. When you merge several separate objects with a rotation or scale, each now turns or scales around its own origin. Turn on **Active Leads** to transform them as one group around the active object.
+
+**See it in action:** :ref:`acdemos-patterns` — spirals, wings and other patterns built by repeating a copy with Apply Multi Transform.
 
 .. _hierarchy:
 
@@ -270,6 +275,8 @@ When targeting is enabled, three target mode icons appear:
 * **Target's children:** whenever children are copied, the target's own children are replaced by them. When only the root is copied, the target keeps its children (see `Replace Parents`_).
 * **Apply Multi Transform** stays available with a target and transforms the copied children (see `Apply Multi Transform`_).
 
+**See it in action:** :ref:`acdemos-targetmode` — a video for each target mode and the Special Ops.
+
 Selection Target
 ^^^^^^^^^^^^^^^^
 
@@ -292,6 +299,8 @@ In **Selection** target mode, the active object's hierarchy is treated as the **
 * *Linked Copy:* You have a modular shelf hierarchy and placeholder hierarchies scattered around your scene marking where it should appear. Make the shelf the active object, select all the placeholders, and run **Linked Copy** with Selection Target — each placeholder is replaced with a linked instance of the shelf at its exact position.
 
 * *H Merge:* You have a detailed vehicle hierarchy and marker hierarchies placed where a merged proxy should go. Make the vehicle the active object, select all the markers, and run **H Merge** with Selection Target — a merged proxy is placed at each marker's position while the original assembly stays intact.
+
+**See it in action:** :ref:`acdemo-selection`
 
 Manual Target (Set Target)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -321,6 +330,8 @@ Not supported. The operator cancels with a warning when a manual target is set.
 
 .. note::
    The redo/F9 panel is not compatible when a manual target is set. Settings are read from the last values set in the sidebar or popup. `Clear Parents`_ has no effect in this mode. The **Name** field controls the name of the replaced data-block (wildcard ``*`` is supported).
+
+**See it in action:** :ref:`acdemo-set`
 
 Find Target (Search)
 ^^^^^^^^^^^^^^^^^^^^
@@ -357,6 +368,8 @@ H Merge
 * You updated a spaceship asset by adding child objects to the original, but the other instances in your scene don't reflect those changes. Leave the search empty and run **Linked Copy** with Find Target — all other objects sharing the same data-block are replaced with fresh linked copies of the updated source.
 * Use a name pattern to replace multiple scene objects with a merged copy of your source in one click — useful for pushing a merged result into a set of existing placeholders.
 * You have 10 assembled spaceships and matching placeholder meshes named ``Spaceship1_LOD0``, ``Spaceship2_LOD0``, etc. Select all 10 assemblies, run **H Merge** with Find Target, and enter ``*_LOD0`` as the search pattern — each assembly is merged and placed at its corresponding placeholder in one operation.
+
+**See it in action:** :ref:`acdemo-find-basics`, :ref:`acdemo-find-adv` and :ref:`acdemo-sync` (keeping instanced groups in sync).
 
 .. _Special Ops:
 
@@ -405,6 +418,8 @@ is reduced to one mesh with all modifiers baked.
   Select the assembly, set a placeholder as the target, and run **Merged Copy** — the
   placeholder becomes a single merged proxy, and every other instance of that
   placeholder updates at once.
+
+**See it in action:** :ref:`acdemo-advops-1` and :ref:`acdemo-advops-2`
 
 Naming
 ------
