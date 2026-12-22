@@ -65,8 +65,12 @@ Without a placeholder, add a new `.. figure::` (inside a `.. dropdown::` like th
   so each version from 1.2.1 on gets its own entry in `iwversions.rst`.
 - Site-wide changes (CSS, `conf.py`, root `index.rst`) go on `main` first, then `main` is merged
   into `iw-docs-1.2` and `GAT_Release`.
-- A new page goes in two places in `instwrangler/index.rst`: the hidden toctree (sidebar) and the
-  **Pages** list.
+- Pages are grouped by addon panel. A new tool page goes in its category page (`advancedcopy.rst`,
+  `instancemanagement.rst` or `dataops.rst`): both its hidden toctree (sidebar) and its visible list.
+  Also add it under its category in the grouped **Pages** list of `instwrangler/index.rst`. A new
+  top-level page (e.g. a new panel) goes in the hidden toctree of `instwrangler/index.rst` and its **Pages** list.
+- Panel images use `:align: left` and `:class: iw-panel-image` (on phones they move above the text).
+  Image file names must not contain spaces: reST drops them from the path and the build fails.
 
 ---
 
