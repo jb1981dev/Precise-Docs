@@ -14,7 +14,7 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 | Page | File | Status | Notes |
 |---|---|---|---|
 | Version History | `iwversions.rst` | ✅ Up to date | 1.2.0 entry includes the release fixes |
-| Using the Addon | `usingtheaddon.rst` | ⚠️ Media missing | Preferences table screenshot (commented out) |
+| Getting Started | `usingtheaddon.rst` | ⚠️ Media missing | Extension install, updating, access points, preferences (Header column). Preferences table screenshot (commented out) |
 | Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
 | Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard, Make Child, MT consistency and target placement. No GIF for Target Merge Mode or Make Child |
 | Advanced Copy Demos | `acdemos.rst` | ⚠️ Text in draft | 16 demo videos with thumbnails in two groups (Multi Transform Patterns, Target Mode); each has a first-draft description marked `.. DRAFT` |
