@@ -39,6 +39,17 @@ html_theme = 'sphinx_rtd_theme'
 # -- Options for EPUB output
 epub_show_urls = 'footnote'
 
+# Videos in _static/videos/ are only shown in HTML (raw:: html). The EPUB builder skips
+# them anyway (unknown file type) but warns for each one, which fails the build with -W.
+# Listed by exact path: Sphinx matches these with the OS path separator.
+import os
+_videos_dir = os.path.join(os.path.dirname(__file__), '_static', 'videos')
+epub_exclude_files = [
+    os.path.join('_static', 'videos', name)
+    for name in (sorted(os.listdir(_videos_dir)) if os.path.isdir(_videos_dir) else [])
+    if name.lower().endswith(('.mp4', '.webm', '.mov'))
+]
+
 # This dictionary is ONLY for theme-specific options
 html_theme_options = {
     'display_version': False,
