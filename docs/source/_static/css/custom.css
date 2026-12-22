@@ -83,14 +83,17 @@ iframe[src*="youtube.com/embed"] {
     gap: 24px;
     align-items: flex-start;
 }
-.rst-content .iw-side-by-side > .iw-side-text {
-    flex: 1 1 auto;
+.rst-content .iw-side-by-side > .iw-side-text,
+.rst-content .iw-side-by-side > figure {
+    flex: 1 1 0;      /* text and image share the width 50/50 */
     min-width: 0;
 }
 .rst-content .iw-side-by-side > figure {
-    flex: 0 0 auto;
-    max-width: 350px;
     margin: 0 0 1em 0;
+}
+.rst-content .iw-side-by-side > figure img {
+    width: 100% !important;
+    height: auto;
 }
 @media screen and (max-width: 768px) {
     .rst-content .iw-side-by-side {
