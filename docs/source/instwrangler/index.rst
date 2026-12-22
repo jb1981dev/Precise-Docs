@@ -14,21 +14,8 @@ About Instance Wrangler
    usingtheaddon
    multitransform
    advancedcopy
-   acdemos
-   applytransforms
-   modifiersync
-   applymodifiers
-   selectlinked
-   linkselected
-   unlink
-   groupunlink
-   findunlinked
-   deactivateselected
-   selectchildren
-   cycledata
-   deeprename
-   deepdelete
-   copyname
+   instancemanagement
+   dataops
    blendermenus
 
 .. rubric:: Pages
@@ -37,19 +24,27 @@ About Instance Wrangler
 * :doc:`usingtheaddon`
 * :doc:`multitransform`
 * :doc:`advancedcopy`
-* :doc:`acdemos`
-* :doc:`applytransforms`
-* :doc:`modifiersync`
-* :doc:`applymodifiers`
-* :doc:`selectlinked`
-* :doc:`linkselected`
-* :doc:`unlink`
-* :doc:`groupunlink`
-* :doc:`findunlinked`
-* :doc:`deactivateselected`
-* :doc:`selectchildren`
-* :doc:`cycledata`
-* :doc:`deeprename`
-* :doc:`deepdelete`
-* :doc:`copyname`
+
+  * :doc:`acdemos`
+
+* :doc:`instancemanagement`
+
+  * :doc:`applytransforms`
+  * :doc:`modifiersync`
+  * :doc:`applymodifiers`
+  * :doc:`selectlinked`
+  * :doc:`linkselected`
+  * :doc:`unlink`
+  * :doc:`groupunlink`
+  * :doc:`findunlinked`
+  * :doc:`deactivateselected`
+  * :doc:`selectchildren`
+
+* :doc:`dataops`
+
+  * :doc:`deeprename`
+  * :doc:`deepdelete`
+  * :doc:`cycledata`
+  * :doc:`copyname`
+
 * :doc:`blendermenus`

@@ -33,6 +33,12 @@ All four operators share a set of common options for controlling `transformation
 
    *Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.*
 
+.. Sidebar: the demo page is a child of this page.
+.. toctree::
+   :hidden:
+
+   acdemos
+
 Core Operators
 ==============
 
