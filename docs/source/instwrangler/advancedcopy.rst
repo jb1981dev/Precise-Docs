@@ -109,11 +109,11 @@ These controls appear on the same row and control how merged meshes handle their
 
           When enabled, recalculates the normals of the final mesh to all point outwards. Useful for ensuring consistent shading before export (though Blender's recalculation is not always perfectly reliable — verify results).
 
+          The animation shows Unify Normals in action. It was recorded in version 1.1, so the panel in it is outdated: the Unify Normals toggle has since moved to the merge options row (the icon above).
+
        .. figure:: images/advancedCopy_Merged_Normals.gif
           :width: 350px
           :alt: Merged Copy with and without Unify Normals
-
-          *Recorded in version 1.1. The Unify Normals toggle has since moved to the merge options row of the panel (the icon above).*
 
 **Apply Rotation & Scale** |icon_rotscale|
     When enabled (default), the rotation and scale of every source object are baked into the merged mesh before joining, so the result has clean transforms: a rotation of 0° and a scale of 1. When disabled, the merged mesh takes on the rotation and scale of the active object instead. The position is not affected either way.
