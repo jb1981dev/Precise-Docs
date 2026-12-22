@@ -69,3 +69,21 @@ readthedocs-flyout {
 figure + p {
     clear: both;
 }
+
+/* Panel images (class iw-panel-image) float next to the intro text; on narrow
+   screens they sit above the text instead of squeezing it into a narrow column. */
+@media screen and (max-width: 768px) {
+    img.iw-panel-image {
+        float: none !important;
+        display: block;
+        margin: 0 0 1.5em 0 !important;
+    }
+}
+
+/* Embedded YouTube videos (fixed width="700") made the page wider than a phone screen.
+   Never wider than the text column; the height follows at 16:9. */
+iframe[src*="youtube.com/embed"] {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
