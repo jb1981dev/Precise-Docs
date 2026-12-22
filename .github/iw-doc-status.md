@@ -14,7 +14,7 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 | Page | File | Status | Notes |
 |---|---|---|---|
 | Version History | `iwversions.rst` | ✅ Up to date | 1.2.0 entry includes the release fixes |
-| Getting Started | `usingtheaddon.rst` | ⚠️ Media missing | Extension install, updating, access points, preferences (Header column). Preferences table screenshot (commented out) |
+| Getting Started | `usingtheaddon.rst` | ✅ Up to date | Extension install, updating, access points (header toolbar shown in `user_interface.gif`), preferences with Toolset Management image |
 | Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
 | Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard, Make Child, MT consistency and target placement. No GIF for Target Merge Mode or Make Child |
 | Advanced Copy Demos | `acdemos.rst` | ⚠️ Text in draft | 16 demo videos with thumbnails in two groups (Multi Transform Patterns, Target Mode); each has a first-draft description marked `.. DRAFT` |
@@ -52,8 +52,9 @@ Without a placeholder, add a new `.. figure::` (inside a `.. dropdown::` like th
 | Multi Transform include toggles (Pos/Rot/Scale) | `multitransform.rst` | `multitransform_includetoggles.gif` | No | High |
 | Set button modifier keys (Ctrl Get / Alt Reset) | `multitransform.rst` | `multitransform_modifierkeys.gif` | No | High |
 | Apply Transforms Ctrl (Selective Reset) | `applytransforms.rst` | `apply_transform_ctrl.gif` | Yes | Medium |
-| Preferences toolset table | `usingtheaddon.rst` | `preferences_toolsets.png` | Yes | Medium |
-| Header toolbar expand/collapse | `usingtheaddon.rst` | `header_toolbar_toggle.gif` | No | Medium |
+| Deactivate Selected (page has no image yet) | `deactivateselected.rst` | `deactivateselected.gif` | No | Low |
+| Select Children (page has no image yet) | `selectchildren.rst` | `selectchildren.gif` | No | Low |
+| Blender Menus (page has no image yet) | `blendermenus.rst` | `blendermenus.png` | No | Low |
 
 ---
 
