@@ -17,7 +17,7 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 | Getting Started | `usingtheaddon.rst` | ✅ Up to date | Extension install, updating, access points (header toolbar shown in `user_interface.gif`), preferences with Toolset Management image |
 | Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
 | Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard, Make Child, MT consistency and target placement. No GIF for Target Merge Mode or Make Child |
-| Advanced Copy Demos | `acdemos.rst` | ⚠️ Text in draft | 16 demo videos with thumbnails in two groups (Multi Transform Patterns, Target Mode); each has a first-draft description marked `.. DRAFT` |
+| Advanced Copy Demos | `acdemos.rst` | ✅ Up to date | 16 demo videos with thumbnails and descriptions in two groups (Multi Transform Patterns, Target Mode) |
 | Instance Management | `instancemanagement.rst` | ✅ Up to date | Category page: panel image, description, links to its 10 tool pages (nested in the sidebar) |
 | Data Ops | `dataops.rst` | ✅ Up to date | Category page: panel image, description, links to its 4 tool pages (nested in the sidebar) |
 | Apply Transforms | `applytransforms.rst` | ⚠️ Media missing | Ctrl / Selective Reset GIF (commented out) |
