@@ -75,3 +75,28 @@ iframe[src*="youtube.com/embed"] {
     height: auto;
     aspect-ratio: 16 / 9;
 }
+
+/* Text with an image beside it (container iw-side-by-side): the image sits right of
+   the text, and below it on narrow screens. */
+.rst-content .iw-side-by-side {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+.rst-content .iw-side-by-side > .iw-side-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.rst-content .iw-side-by-side > figure {
+    flex: 0 0 auto;
+    max-width: 350px;
+    margin: 0 0 1em 0;
+}
+@media screen and (max-width: 768px) {
+    .rst-content .iw-side-by-side {
+        flex-direction: column;
+    }
+    .rst-content .iw-side-by-side > figure {
+        max-width: 100%;
+    }
+}
