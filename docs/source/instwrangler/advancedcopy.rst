@@ -2,9 +2,10 @@
 Advanced Copy
 ==============
 
-.. raw:: html
-
-    <iframe width="700" height="395" src="https://www.youtube.com/embed/qatFMOQRPq0?si=e2IZhFL9TTKon3Xk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+.. image:: images/IW_UI_Panel_AdvancedCopy.png
+   :align: left
+   :class: iw-panel-image
+   :alt: The Advanced Copy panel: Linked, Unlinked and Merged Copy, H Merge, Merge options, Target settings, Name and Collection
 
 The **Advanced Copy** toolkit provides four powerful operators for creating and merging objects:
 
@@ -14,6 +15,12 @@ The **Advanced Copy** toolkit provides four powerful operators for creating and 
 * **H Merge** — (Hierarchical Merge) batch operation that creates one merged mesh per top-level parent in the selection.
 
 All four operators share a set of common options for controlling `transformation`_, `targeting`_, `Naming`_, `hierarchy`_, and `Target Collection`_.
+
+.. The clear makes the video start below the panel image instead of next to it.
+.. raw:: html
+
+   <div style="clear: both;"></div>
+   <iframe width="700" height="395" src="https://www.youtube.com/embed/qatFMOQRPq0?si=e2IZhFL9TTKon3Xk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 .. tip::
    **Demo videos:** :ref:`acdemos` shows Advanced Copy in action — :ref:`patterns built with Multi Transform <acdemos-patterns>` and every :ref:`Target Mode <acdemos-targetmode>`.
