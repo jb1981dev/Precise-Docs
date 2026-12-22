@@ -5,6 +5,7 @@ Instance Management
 ===================
 
 .. image:: images/IW_UI_Panel_InstanceManagement.png
+   :width: 297px
    :align: left
    :class: iw-panel-image
    :alt: The Instance Management panel: Apply Transforms, Modifier Sync, Apply Modifiers, Select Linked, Link Selected, Unlink, Group Unlink, Find Unlinked, Deactivate Selected and Select Children

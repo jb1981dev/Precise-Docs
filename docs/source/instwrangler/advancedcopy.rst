@@ -3,6 +3,7 @@ Advanced Copy
 ==============
 
 .. image:: images/IW_UI_Panel_AdvancedCopy.png
+   :width: 297px
    :align: left
    :class: iw-panel-image
    :alt: The Advanced Copy panel: Linked, Unlinked and Merged Copy, H Merge, Merge options, Target settings, Name and Collection
@@ -139,7 +140,18 @@ These controls appear on the same row and control how merged meshes handle their
 Common Settings
 ===============
 
+.. image:: images/IW_UI_Panel_AdvancedCopy_Common.png
+   :width: 297px
+   :align: left
+   :class: iw-panel-image
+   :alt: The common settings row of the Advanced Copy panel: Multi Transform, Include Children, Select New, Skip Active, Clear Parents and Make Child
+
 Advanced copy operators share a common set of options for controlling the behavior of the copy or merge process. These settings are designed to give you ultimate control over how new objects are created, named, transformed, and organized in your scene.
+
+.. The clear starts the first setting below the panel image.
+.. raw:: html
+
+   <div style="clear: both;"></div>
 
 .. _transformation:
 

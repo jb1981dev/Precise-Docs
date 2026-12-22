@@ -5,6 +5,7 @@ Data Ops
 ========
 
 .. image:: images/IW_UI_Panel_DataOps.png
+   :width: 297px
    :align: left
    :class: iw-panel-image
    :alt: The Data Ops panel: Deep Rename and Deep Delete, Cycle Data with Prev, Next and Random, and the Object and Data-Block name buttons

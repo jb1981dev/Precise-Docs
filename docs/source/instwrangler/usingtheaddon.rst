@@ -92,9 +92,9 @@ Each of the five toolsets (**Multi Transform**, **Advanced Copy**, **Instance Ma
 :Header:
     Whether the toolset has a button in the header toolbar (the row that opens with the **IW** logo button).
 
-..
-   IMAGE PLACEHOLDER
-   .. figure:: images/preferences_toolsets.png
-      :align: left
+.. figure:: images/IW_UI_Settings_ToolsetManagement.png
+   :width: 700px
+   :align: left
+   :alt: The Toolset Management table: Order, N-Panel, Popup and Header for each of the five toolsets
 
-   *The Toolset Management table in the preferences.*
+*The Toolset Management table in the preferences.*
