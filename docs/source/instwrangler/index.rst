@@ -14,6 +14,7 @@ About Instance Wrangler
    usingtheaddon
    multitransform
    advancedcopy
+   acdemos
    applytransforms
    modifiersync
    applymodifiers
@@ -36,6 +37,7 @@ About Instance Wrangler
 * :doc:`usingtheaddon`
 * :doc:`multitransform`
 * :doc:`advancedcopy`
+* :doc:`acdemos`
 * :doc:`applytransforms`
 * :doc:`modifiersync`
 * :doc:`applymodifiers`

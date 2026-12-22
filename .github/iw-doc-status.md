@@ -17,6 +17,7 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 | Using the Addon | `usingtheaddon.rst` | ⚠️ Media missing | Preferences table screenshot (commented out) |
 | Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
 | Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Text complete, incl. Skip Active guard, Make Child, MT consistency and target placement. No GIF for Target Merge Mode or Make Child |
+| Advanced Copy Demos | `acdemos.rst` | ⚠️ Text missing | 9 demo videos with thumbnails; each demo still needs its description (`.. TODO` comments) |
 | Apply Transforms | `applytransforms.rst` | ⚠️ Media missing | Ctrl / Selective Reset GIF (commented out) |
 | Modifier Sync | `modifiersync.rst` | ✅ Up to date | |
 | Apply Modifiers | `applymodifiers.rst` | ✅ Up to date | |
