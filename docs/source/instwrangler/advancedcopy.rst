@@ -8,23 +8,35 @@ Advanced Copy
    :class: iw-panel-image
    :alt: The Advanced Copy panel: Linked, Unlinked and Merged Copy, H Merge, Merge options, Target settings, Name and Collection
 
-The **Advanced Copy** toolkit provides four powerful operators for creating and merging objects:
+**Advanced Copy** duplicates your selection, with more control than Blender's own duplicate:
 
-* **Linked Copy** — creates new linked duplicates (instances) of your selection, with advanced options for placement and hierarchy.
-* **Unlinked Copy** — creates new unlinked duplicates (copies) of your selection, with advanced options for placement and hierarchy.
-* **Merged Copy** — creates a single, new game-ready mesh from a selection of multiple objects by joining and applying modifiers.
-* **H Merge** — (Hierarchical Merge) batch operation that creates one merged mesh per top-level parent in the selection.
+* **Linked Copy** — linked duplicates (instances), like :kbd:`Alt+D`.
+* **Unlinked Copy** — independent copies, like :kbd:`Shift+D`.
+* **Merged Copy** — one new, game-ready mesh made from all selected objects.
+* **H Merge** — one merged mesh per hierarchy, for many hierarchies at once.
 
-All four operators share a set of common options for controlling `transformation`_, `Naming`_, `hierarchy`_ and `Target Collection`_, and can replace existing objects with :ref:`targeting`.
+The copies can be moved, turned and scaled straight away with the values of the :doc:`multitransform` panel, keep their hierarchy, get a name and a collection of your choice, and can even replace existing objects with :ref:`targeting`.
 
 .. The clear makes the video start below the panel image instead of next to it.
 .. raw:: html
 
    <div style="clear: both;"></div>
    <iframe width="700" height="395" src="https://www.youtube.com/embed/qatFMOQRPq0?si=e2IZhFL9TTKon3Xk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   <div style="height: 1.5em;"></div>
 
-.. tip::
-   **Demo videos:** :ref:`acdemos-patterns` shows patterns built with Multi Transform, and :ref:`targeting` has a video for each target mode.
+.. Sidebar: Targeting and the demo page are children of this page.
+.. toctree::
+   :hidden:
+
+   targeting
+   acdemos
+
+How to Use
+==========
+
+#. Select the objects to copy. Their children come along automatically (`Include Children`_).
+#. Click **Linked Copy**, **Unlinked Copy**, **Merged Copy** or **H Merge**.
+#. The new objects are selected. Change the options afterwards in the redo/F9 panel if needed.
 
 .. dropdown:: Animation: Overview
    :open:
@@ -34,12 +46,8 @@ All four operators share a set of common options for controlling `transformation
 
    *Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.*
 
-.. Sidebar: Targeting and the demo page are children of this page.
-.. toctree::
-   :hidden:
-
-   targeting
-   acdemos
+.. note::
+   **Apply Multi Transform** is on by default: the values in the :doc:`multitransform` panel are applied to the copies. If your copies jump away or turn, that's why. Set those values to zero, or turn **Multi Transform** off in the Advanced Copy panel, to copy in place.
 
 Core Operators
 ==============
@@ -47,22 +55,21 @@ Core Operators
 Linked Copy & Unlinked Copy
 ---------------------------
 
-* **Linked Copy** creates new **linked duplicates** (:kbd:`Alt+D` instances) of your selection. It is a non-destructive way to create more instances while keeping them linked to the same underlying object data.
-* **Unlinked Copy** creates new **unlinked duplicates** (:kbd:`Shift+D` copies) of your selection. These are simple duplicates which are no longer related to their originals.
+* **Linked Copy** creates **linked duplicates** (:kbd:`Alt+D` instances): the copies share their data with the originals, so editing one edits them all.
+* **Unlinked Copy** creates **unlinked duplicates** (:kbd:`Shift+D` copies): independent objects you can edit on their own.
 
-Both operators support :ref:`targeting`, `Naming`_, and `hierarchy`_ options — see the  `Common Settings`_ section below.
+Both keep hierarchies, modifiers and boolean setups working on the copies, and support :ref:`targeting`, `Naming`_ and the `Common Settings`_.
+
+.. dropdown:: Do modifiers that point at other objects still work?
+
+   Yes. When a hierarchy is duplicated, any modifier that points at another object in that hierarchy (Mirror, Boolean, Array, Lattice, Shrinkwrap, Data Transfer and so on) is re-pointed at the corresponding new copy, so the duplicated modifiers keep working on the new objects.
 
 Merged Copy
 -----------
 
-The **Merged Copy** operator creates a **single, clean, game-ready mesh** from a selection of multiple, potentially diverse objects (meshes, curves, surfaces, grease pencil and text objects). It automates the process of duplicating, converting, joining, and positioning objects. This is ideal for creating simplified proxy models, preparing assets for game engines, or combining parts for 3D printing.
+**Merged Copy** turns all selected objects into **one new mesh**: meshes, curves, surfaces, grease pencil and text objects are duplicated, converted and joined, with all modifiers applied. Your originals stay untouched. Use it for proxy models, game-engine exports or 3D printing.
 
-**Key behaviors:**
-
-* All modifiers on source objects are permanently applied (baked) during the merge process.
-* Objects that cannot be converted to mesh — such as empties, lights, and cameras — are automatically excluded from the result.
-* The origin of the new merged object is determined by the active object's world-space location. If no valid active object exists, the origin is set to the center of the new mesh's bounding box.
-* Metaballs are merged like other objects: the copied metaballs form one surface of their own, without the originals' surface.
+The new object's origin is the **active object's** location.
 
 .. dropdown:: Animation: Merged pivot
    :open:
@@ -72,62 +79,68 @@ The **Merged Copy** operator creates a **single, clean, game-ready mesh** from a
 
    *The pivot is determined by the active object or the bounding box center.*
 
+.. dropdown:: What ends up in the merged mesh?
+
+   * All modifiers on the source objects are permanently applied (baked), so the result has no modifier stack.
+   * Objects that can't become a mesh, such as empties, lights and cameras, are left out.
+   * Objects used as a Boolean modifier's *Object* (cutters) are left out instead of being joined in.
+   * Metaballs are merged like other objects: the copied metaballs form one surface of their own, without the originals' surface.
+   * Without a valid active object, the origin is the center of the new mesh's bounding box.
+
 .. _H Merge:
 
 Hierarchical Merge (H Merge)
 ----------------------------
 
-**H Merge** is a batch variant of `Merged Copy`_ designed to handle multiple hierarchies efficiently. When you select multiple hierarchy groups, it creates one merged mesh per top-level parent. Each result is named after its root. Its origin is the active object if that is part of the group, otherwise the root.
+**H Merge** does a `Merged Copy`_ **per hierarchy**: select several hierarchies and get one merged mesh for each top-level parent, named after it. Its origin is the active object if that is part of the hierarchy, otherwise the root.
 
-A selected object belongs to the hierarchy of its highest selected ancestor, also when unselected objects sit in between, so a gap in the selection never splits a hierarchy into two results.
+*Example:* ten rigs, each with dozens of bones and armor pieces. Select all, click **H Merge**, and get ten proxy meshes, one per rig, ready for export.
 
-.. note::
+.. dropdown:: How is the selection split into hierarchies?
+
+   A selected object belongs to the hierarchy of its highest selected ancestor, also when unselected objects sit in between, so a gap in the selection never splits a hierarchy into two results.
+
    Each hierarchy is merged on its own. Metaballs in different hierarchies therefore become separate surfaces, even when they would fuse in the scene. Use **Merged Copy** to merge them into one surface.
 
-**Use case:** You have ten separate rig groups in your scene, each with dozens of bones and armor pieces. Select all, click **H Merge**, and get ten optimized proxy meshes — one per rig — ready for export.
-
-Smart Numbering
----------------
-
-Every mode will attempt to increment new object names in an elegant way, following the pattern of the source object's name. 
-
-* If the source object's name ends in a number (e.g. ``Name_LOD0``, ``object_001``), the copy is automatically named by incrementing that number — ``Name_LOD0`` becomes ``Name_LOD1``, ``object_001`` becomes ``object_002``. If no trailing number is found, Blender's default naming applies.
-* For merged copies, a ``_Merged`` suffix is added. If that name already exists, a numbered suffix is appended (e.g. ``Cube_Merged.001``, ``Cube_Merged.002``).
-* If set name is enabled, Smart Numbering applies as usual as long as the resolved name ends in a number.
-
 Merge Options
-------------------------------------------
+-------------
 
-These controls appear on the same row and control how merged meshes handle their data. They are only relevant for `Merged Copy`_ and `H Merge`_.
+The row of toggles under **Merged Copy**. They only affect `Merged Copy`_ and `H Merge`_, and are all on by default.
 
-**Clean Geometry** |icon_clean|
-    When enabled, the operator welds overlapping vertices and removes loose geometry from the merged mesh. Useful for cleaning up complex source selections.
+|icon_clean| **Clean Geometry**
+    Welds overlapping vertices and removes loose geometry from the merged mesh.
 
-**Unify Normals** |icon_normals|
+|icon_normals| **Unify Normals**
     .. container:: iw-side-by-side
 
        .. container:: iw-side-text
 
-          When enabled, recalculates the normals of the final mesh to all point outwards. Useful for ensuring consistent shading before export (though Blender's recalculation is not always perfectly reliable — verify results).
+          Recalculates the normals so they all point outwards, for consistent shading before export. Blender's recalculation isn't always perfect, so check the result.
 
-          The animation shows Unify Normals in action. It was recorded in version 1.1, so the panel in it is outdated: the Unify Normals toggle has since moved to the merge options row (the icon above).
+          The animation was recorded in version 1.1, so the panel in it is outdated: the Unify Normals toggle has since moved to the merge options row (the icon in front of its name).
 
        .. figure:: images/advancedCopy_Merged_Normals.gif
           :width: 350px
           :alt: Merged Copy with and without Unify Normals
 
-**Apply Rotation & Scale** |icon_rotscale|
-    When enabled (default), the rotation and scale of every source object are baked into the merged mesh before joining, so the result has clean transforms: a rotation of 0° and a scale of 1. When disabled, the merged mesh takes on the rotation and scale of the active object instead. The position is not affected either way.
+|icon_rotscale| **Apply Rotation & Scale**
+    Bakes the rotation and scale of every source object into the merged mesh, so the result has a rotation of 0° and a scale of 1. When off, the merged mesh takes on the rotation and scale of the active object instead. The position is not affected either way.
 
-**Keep Target Modifiers** |icon_modifiers|
-    When enabled, if a target object is used, any modifiers on the target are preserved and applied on top of the merged result. This allows you to maintain non-destructive modifier setups on the target while still updating the underlying mesh with new merged geometry.    
+|icon_modifiers| **Keep Target Modifiers**
+    Only with a target (:ref:`targeting`): keeps the target's own modifiers when its mesh is replaced by the merged result, so a non-destructive modifier setup on the target survives. Turn it off to remove the target's modifiers.
 
-**UV Merge Mode**
-    Controls how UV channels from different objects are combined during merge:
+**UVs** (Merge by Name)
+    How the UV maps of different objects are combined. The default, **Merge by Name**, is right in most cases.
 
-    * **Merge by Name** (default) — keeps original channel names; channels with matching names are merged. Unmatched channels are kept separately (result may have more channels than any input).
-    * **Merge by Match** — merges by name but discards any channel not present on *every* object before joining (guarantees no partial UV channels).
-    * **Merge by Index** — renames all channels by position (UVMap, UVMap.001, etc.) before joining. Channels match by slot number regardless of original names.
+.. dropdown:: Which UV merge mode should I use?
+
+   * **Merge by Name** (default) — keeps the original map names; maps with the same name are merged. Maps that don't match are kept separately, so the result may have more UV maps than any of the objects.
+   * **Merge by Match** — merges by name, but first drops any map that isn't present on *every* object, so the result has no half-filled UV maps.
+   * **Merge by Index** — renames all maps by position (UVMap, UVMap.001 and so on) before joining, so maps are matched by their slot, whatever their names.
+
+.. dropdown:: Why does Keep Target Modifiers only manage modifiers?
+
+   Modifiers live on the object, while UVs, vertex groups and shape keys live on the mesh data-block. When a target's mesh data is swapped in place, only the object-level modifiers need managing; the rest follows the new data-block automatically.
 
 .. |icon_clean| image:: images/Icon_Clean.png
    :height: 30px
@@ -144,37 +157,46 @@ These controls appear on the same row and control how merged meshes handle their
 .. |icon_modifiers| image:: images/Icon_Modifiers.png
    :height: 30px
    :width: 30px
-   :align: middle   
+   :align: middle
 
 .. _Common Settings:
 
 Common Settings
 ===============
 
-.. image:: images/IW_UI_Panel_AdvancedCopy_Common.png
-   :width: 313px
-   :align: left
-   :class: iw-panel-image
-   :alt: The common settings row of the Advanced Copy panel: Multi Transform, Include Children, Select New, Skip Active, Clear Parents and Make Child
+.. Image left, the full list of toggles right; stacked on narrow screens.
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-Advanced copy operators share a common set of options for controlling the behavior of the copy or merge process. These settings are designed to give you ultimate control over how new objects are created, named, transformed, and organized in your scene.
+   .. grid-item::
+      :columns: 12 12 5 5
 
-.. The clear starts the first setting below the panel image.
-.. raw:: html
+      .. image:: images/IW_UI_Panel_AdvancedCopy_Common.png
+         :width: 313px
+         :alt: The common settings row of the Advanced Copy panel: Multi Transform, Include Children, Select New, Skip Active, Clear Parents and Make Child
 
-   <div style="clear: both;"></div>
+   .. grid-item::
+      :columns: 12 12 7 7
+
+      The six toggles at the bottom of the panel work for all four copy buttons:
+
+      * **Multi Transform** (on): apply the Multi Transform values to the copies.
+      * **Include Children** (on): copy the children of selected objects too.
+      * **Select New** (on): select the copies afterwards.
+      * **Skip Active** (off): leave the active object out of the copies.
+      * **Clear Parents** (off): give the copies no parents.
+      * **Make Child** (off): parent each copy to its original.
 
 .. _transformation:
 
 Apply Multi Transform
 ---------------------
 
-When enabled, the Position, Rotation, and Scale values currently set in the **Multi Transform** panel are applied to the newly created objects immediately after they are created.
+The **Multi Transform** toggle. When on (default), the Position, Rotation and Scale values in the :doc:`multitransform` panel are applied to the new objects right after they are created. Only the transform types that are **included** there (the Pos / Rot / Scale toggles) are applied. When off, the copies are created exactly where the originals are.
 
-* **ON (Default):** Transforms from the Multi Transform panel are applied. Only transform types that are **included** (via the Pos / Rot / Scale toggles) are applied — disabled types are left as-is.
-* **OFF:** The new objects are created at the exact location of the originals (or the merged pivot) without any additional transformation.
+Repeat a copy with a small rotation or offset to build patterns: see :ref:`acdemos-patterns` for spirals, wings and more.
 
-.. dropdown:: Details: how the copies are transformed
+.. dropdown:: How exactly are the copies transformed?
 
    The copies always come out as if you had first run **Multi Transform** on the originals and then copied them, in every copy mode and with every Multi Transform setting (**Relative**, **Active Leads**, **Bypass Children**):
 
@@ -186,16 +208,12 @@ When enabled, the Position, Rotation, and Scale values currently set in the **Mu
    .. note::
       Before 1.2, Merged Copy transformed the merged result as a whole after joining. It now transforms the pieces before joining, so the result matches Multi Transform. When you merge several separate objects with a rotation or scale, each now turns or scales around its own origin. Turn on **Active Leads** to transform them as one group around the active object.
 
-**See it in action:** :ref:`acdemos-patterns` — spirals, wings and other patterns built by repeating a copy with Apply Multi Transform.
-
 .. _hierarchy:
 
 Include Children
 ----------------
 
-When enabled, the operator will automatically expand your selection to include all (recursive) children of every selected object before running.
-
-With Include Children off, only the selected objects are copied. A selected child keeps its place in the copied hierarchy: its copy is parented to the copy of its highest selected ancestor, also when unselected objects sit in between, and keeps its position relative to it.
+When on (default), the children of every selected object are copied too, all the way down. When off, only the selected objects are copied.
 
 .. dropdown:: Animation: Include Children
    :open:
@@ -205,43 +223,38 @@ With Include Children off, only the selected objects are copied. A selected chil
 
    *Include children makes it very easy to duplicate hierarchies.*
 
+.. dropdown:: What happens to a selected child when Include Children is off?
+
+   It keeps its place in the copied hierarchy: its copy is parented to the copy of its highest selected ancestor, also when unselected objects sit in between, and keeps its position relative to it.
+
 Select New
 ----------
 
-This toggle controls the final selection state after the operation is complete.
-
-* **ON (Default):** The newly created object(s) will be selected.
-* **OFF:** The original selection will be restored.
+When on (default), the new objects are selected afterwards. When off, your original selection is restored.
 
 .. _Skip Active:
 
 Skip Active
 -----------
 
-This option is useful when you want to use the active object as a reference point (pivot) for the operation, but do not want to duplicate the object itself.
+Uses the active object as the reference point (pivot) for the copy, but doesn't copy the active object itself. Its parents and children are still copied. Off by default.
 
-* **ON:** The active object is used to calculate the center of the operation, but is excluded from the final copies. Only the active object is left out, in every mode — its parents and children are still copied.
-    * **Parenting Behavior:** If **Skip Active** and `Include Children`_ are both enabled, the newly created copies will be automatically parented to the *original* active object.
-    * **H Merge:** only the hierarchy that holds the active object skips it; the other hierarchies are merged in full.
-* **OFF (Default):** The active object is treated as a normal part of the selection and is copied/merged along with everything else.
+With **Skip Active** and `Include Children`_ both on, the copies are parented to the *original* active object.
 
-.. note::
-   If **Skip Active** is on and the active object is the only thing that would be copied (it is the only selected object, and `Include Children`_ is off or it has no children), the copy would be empty. Instead of creating nothing, a confirmation appears: **Disable & Continue** runs the copy with Skip Active turned off for that run.
+.. dropdown:: Skip Active with H Merge, and when nothing is left to copy
+
+   * **H Merge:** only the hierarchy that holds the active object skips it; the other hierarchies are merged in full.
+   * If the active object is the only thing that would be copied (it is the only selected object, and `Include Children`_ is off or it has no children), the copy would be empty. Instead of creating nothing, a confirmation appears: **Disable & Continue** runs the copy with Skip Active turned off for that run.
 
 .. _Clear Parents:
 
 Clear Parents
 -------------
 
-This toggle controls how parent-child relationships are handled for the newly created objects. It behaves differently for each operator.
+Off by default.
 
-* **For Merged Copy**:
-    * **ON (Default):** The final merged object will have no parent.
-    * **OFF:** The operator will attempt to re-parent the final merged object to the parent of the original selection (e.g., the parent of the original active object, or a parent common to all selected objects).
-
-* **For Linked Copy & Unlinked Copy**:
-    * **ON (Default):** The new duplicates are unparented from each other, creating a 'flat' selection of new instances.
-    * **OFF:** The original parent-child hierarchy is preserved in the duplicated set.
+* **Linked Copy & Unlinked Copy:** when off, the copies keep the original parent-child hierarchy. When on, they are unparented from each other: a 'flat' set of new objects.
+* **Merged Copy:** when off, the merged object is parented to the parent of the original selection (the active object's parent, or a parent all selected objects share). When on, it gets no parent.
 
 .. dropdown:: Animation: Clear Parents
    :open:
@@ -259,66 +272,43 @@ This toggle controls how parent-child relationships are handled for the newly cr
 Make Child
 ----------
 
-Parents each new copy to the object it was copied from. The copy doesn't move, and its Location, Rotation and Scale values don't change. This is handy for building up a structure step by step, or for keeping variations together with their source in the Outliner.
+Parents each new copy to the object it was copied from. The copy doesn't move, and its Location, Rotation and Scale values don't change. Handy for building a structure step by step, or for keeping variations together with their source in the Outliner. Off by default; not used with a target.
 
-* **For Linked Copy & Unlinked Copy**:
-    * **Clear Parents OFF:** only the top-level copies are parented to their originals; the rest of each copied hierarchy comes along as their children.
-    * **Clear Parents ON:** every copy becomes a direct child of its own original.
-* **For Merged Copy & H Merge**: the merged result is parented to the active object (H Merge: the active object in its group, otherwise the group's root).
+.. dropdown:: Make Child with hierarchies and merges
 
-**Off** by default. Not used with a target.
+   * **Linked Copy & Unlinked Copy:**
+
+     * **Clear Parents off:** only the top-level copies are parented to their originals; the rest of each copied hierarchy comes along as their children.
+     * **Clear Parents on:** every copy becomes a direct child of its own original.
+
+   * **Merged Copy & H Merge:** the merged result is parented to the active object (H Merge: the active object in its group, otherwise the group's root).
+
 .. _modifiers:
 
 Modifiers & Booleans
 --------------------
 
-Advanced Copy handles modifiers and boolean setups automatically so your copies and
-merges stay correct:
+Advanced Copy handles modifiers and boolean setups for you:
 
-* **Baked on merge:** **Merged Copy** and **H Merge** permanently apply (bake) every
-  modifier on the source objects before joining. The result is a single, game-ready
-  mesh with no leftover modifier stack.
-* **Boolean cutters excluded:** Objects used as a Boolean modifier's *Object* target
-  are treated as cutters and are automatically left out of the merged result instead
-  of being absorbed into it.
-* **Modifier object references remapped:** When **Linked Copy** or **Unlinked Copy**
-  duplicates a hierarchy, any modifier that points at another object in that
-  hierarchy (Mirror, Boolean, Array, Lattice, Shrinkwrap, Data Transfer, etc.) is
-  re-pointed at the corresponding new copy, so the duplicated modifiers keep working
-  on the new objects.
-* **Keep Target Modifiers:** When targeting a mesh object (**Merged Copy** / **H
-  Merge** data-block swap), this toggle keeps the target's existing modifiers after
-  its mesh data is replaced. Disable it to strip the target's modifier stack. Enabled
-  by default.
-
-.. note::
-   Modifiers live on the object, while UVs, vertex groups, and shape keys live on the
-   mesh data-block. When a target's mesh data is swapped in place, only the
-   object-level modifiers need managing — the rest follows the new data-block
-   automatically.
+* **Merged Copy** and **H Merge** apply every modifier and leave boolean cutters out (see `Merged Copy`_).
+* **Linked Copy** and **Unlinked Copy** re-point modifiers at the new copies, so Mirror, Boolean, Array and similar setups keep working (see `Linked Copy & Unlinked Copy`_).
+* With a target, **Keep Target Modifiers** decides whether the target keeps its own modifiers (see `Merge Options`_).
 
 Naming and Collection
 =====================
 
-Two settings decide what the new objects are called and which collection they go into.
-
 Naming
 ------
 
-The **Name** field controls how newly created objects are named. Enable the **Set Name** checkbox to activate it; when disabled, default naming applies automatically.
+By default the copies are named automatically:
 
-**Default naming (Set Name off)**
+* **Linked Copy & Unlinked Copy:** a number at the end of the name counts up (`Smart Numbering`_): ``Cube_01`` becomes ``Cube_02``, ``Name_LOD0`` becomes ``Name_LOD1``. Without a number, Blender's usual ``.001`` is used.
+* **Merged Copy & H Merge:** the result is named ``{source}_Merged``.
 
-* **Linked Copy & Unlinked Copy:** Smart Numbering increments the trailing number in each source object's name (e.g. ``Cube_01`` → ``Cube_02``). See `Smart Numbering`_ above for details.
-* **Merged Copy & H Merge:** The result is named ``{source}_Merged``. If that name already exists, Smart Numbering finds the next available slot.
+To choose the name yourself, tick **Name** and type it:
 
-**Custom name patterns**
-
-* **Plain text:** Used as the name for all new objects. If Smart Numbering is enabled and the name already exists with a trailing number, the next free slot is used instead of letting Blender append ``.001``.
-* **Wildcard** ``*`` **:** Replaced with each source object's name at copy time. Example: ``Prop_*_LOD0`` on ``Cube`` → ``Prop_Cube_LOD0``. Smart Numbering applies to the final expanded name.
-
-.. note::
-   If a wildcard pattern's prefix or suffix is already present in the source name, the duplicate part is automatically dropped and Smart Numbering is applied instead — preventing names like ``New_New_Cube`` (from ``New_*`` on ``New_Cube``) or ``Cube_02_01`` (from ``*_01`` on ``Cube_02``).
+* **Plain text** is used for all new objects.
+* ``*`` stands for each source object's name: ``Prop_*_LOD0`` on ``Cube`` gives ``Prop_Cube_LOD0``.
 
 .. dropdown:: Animation: Naming
    :open:
@@ -328,18 +318,26 @@ The **Name** field controls how newly created objects are named. Enable the **Se
 
    *Different ways of setting the name of the newly copied objects.*
 
+.. _Smart Numbering:
+
+.. dropdown:: How does Smart Numbering pick the next name?
+
+   * If the name ends in a number (``Name_LOD0``, ``object_001``), the copy gets the next free number: ``Name_LOD1``, ``object_002``. If there is no number at the end, Blender's default naming applies.
+   * For merged copies, ``_Merged`` is added. If that name already exists, the next free slot is used (``Cube_Merged.001``, ``Cube_Merged.002``).
+   * With your own name, Smart Numbering still applies as long as the name ends in a number: if it already exists, the next free number is used instead of Blender's ``.001``. With ``*``, it applies to the final, filled-in name.
+   * If the text around ``*`` is already part of the source name, the repeated part is dropped and the number counts up instead. That prevents names like ``New_New_Cube`` (from ``New_*`` on ``New_Cube``) or ``Cube_02_01`` (from ``*_01`` on ``Cube_02``).
+
 .. _Target Collection:
 
 Target Collection
 -----------------
 
-The **Collection** checkbox and dropdown control which collection the newly created object(s) are placed in.
+By default the copies go where you'd expect:
 
-* **Checkbox off (Default):** The operator automatically determines the most logical collection based on your original selection:
-    * For **Merged Copy** and **H Merge**, the new mesh is placed in the collection of the original active object (or the Scene Collection if no active object exists).
-    * For **Linked Copy** and **Unlinked Copy**, each new duplicate is placed in the **same collection(s) as its original counterpart**, preserving your scene's organization.
+* **Linked Copy & Unlinked Copy:** each copy goes into the same collection(s) as its original.
+* **Merged Copy & H Merge:** the new mesh goes into the collection of the active object (or the Scene Collection if there is none).
 
-* **Checkbox on:** The dropdown becomes active — select any collection in the scene to force all new objects into that specific collection.
+To choose a collection yourself, tick **Collection** and pick one from the list: all new objects go there.
 
 .. dropdown:: Animation: Target Collection
    :open:
