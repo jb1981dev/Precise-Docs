@@ -3,7 +3,7 @@ Advanced Copy
 ==============
 
 .. image:: images/IW_UI_Panel_AdvancedCopy.png
-   :width: 297px
+   :width: 313px
    :align: left
    :class: iw-panel-image
    :alt: The Advanced Copy panel: Linked, Unlinked and Merged Copy, H Merge, Merge options, Target settings, Name and Collection
@@ -152,7 +152,7 @@ Common Settings
 ===============
 
 .. image:: images/IW_UI_Panel_AdvancedCopy_Common.png
-   :width: 297px
+   :width: 313px
    :align: left
    :class: iw-panel-image
    :alt: The common settings row of the Advanced Copy panel: Multi Transform, Include Children, Select New, Skip Active, Clear Parents and Make Child

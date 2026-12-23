@@ -2,7 +2,7 @@ Multi Transform
 ===============
 
 .. image:: images/IW_UI_Panel_MultiTransform.png
-   :width: 297px
+   :width: 313px
    :align: left
    :class: iw-panel-image
    :alt: The Multi Transform panel: X/Y/Z rows, Pos/Rot/Scale columns, Set buttons and the Relative, Active Leads and Bypass Children toggles

@@ -5,10 +5,10 @@ Instance Management
 ===================
 
 .. image:: images/IW_UI_Panel_InstanceManagement.png
-   :width: 297px
+   :width: 313px
    :align: left
    :class: iw-panel-image
-   :alt: The Instance Management panel: Apply Transforms, Modifier Sync, Apply Modifiers, Select Linked, Link Selected, Unlink, Group Unlink, Find Unlinked, Deactivate Selected and Select Children
+   :alt: The Instance Management panel: Apply Transforms, Modifier Sync, Apply Modifiers, Select Linked, Link Selected, Find Unlinked, Unlink, Group Unlink, Deactivate Selected and Select Children
 
 The **Instance Management** panel gathers the tools for working with linked duplicates (instances): apply transforms and modifiers to every instance at once, select, link and unlink instances, and find duplicates that should be instances.
 
@@ -22,9 +22,9 @@ The **Instance Management** panel gathers the tools for working with linked dupl
    applymodifiers
    selectlinked
    linkselected
+   findunlinked
    unlink
    groupunlink
-   findunlinked
    deactivateselected
    selectchildren
 
@@ -40,8 +40,8 @@ The **Instance Management** panel gathers the tools for working with linked dupl
 * :doc:`applymodifiers` — bake the modifier stack into the geometry of an object and all of its instances.
 * :doc:`selectlinked` — add all linked duplicates of the selected objects to the selection.
 * :doc:`linkselected` — make the selected objects instances of the active object, converting object types where needed.
+* :doc:`findunlinked` — find objects with the same geometry that are not linked yet, ready for Link Selected.
 * :doc:`unlink` — give each selected instance its own copy of its data, making it independent.
 * :doc:`groupunlink` — split the selected instances off into a new group that stays linked to each other.
-* :doc:`findunlinked` — find objects with the same geometry that are not linked yet, ready for Link Selected.
 * :doc:`deactivateselected` — clear the active object without changing the selection.
 * :doc:`selectchildren` — add all children of the selected objects to the selection, across several hierarchies at once.

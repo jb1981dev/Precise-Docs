@@ -19,15 +19,15 @@ The operator compares geometry using a **SHA256 fingerprint** — a hash derived
 
 The fingerprint does not depend on the order in which the mesh stores its vertices and faces, so objects with the same shape match even when they were built or imported in different ways (for example Blender's startup cube and a cube from **Add > Mesh > Cube**). Faces that point the other way (flipped normals) still count as different. Positions are compared to 0.0001 m, so tiny floating-point differences don't matter.
 
-The comparison can optionally include additional data layers to make the fingerprint more precise:
+The comparison can optionally include additional data layers to make the fingerprint more precise. In the panel these are the icon toggles to the right of **Find Unlinked**; hover over one to see its name.
 
-:UV Maps (UV):
+**UV Maps (UV)** |icon_fu_uv|
     When enabled, UV map data is included in the fingerprint. This means two objects with identical geometry but different UV layouts are treated as distinct.
 
-:Materials (Mat):
+**Materials (Mat)** |icon_fu_mat|
     When enabled, material slot assignments are included. Objects with the same geometry but different materials are treated as distinct.
 
-:Attributes (Attr):
+**Attributes (Attr)** |icon_fu_attr|
     When enabled, custom attribute layers are included. Useful for distinguishing objects that carry per-vertex or per-face data. UV maps are left to the **UV** toggle, and Blender's internal attributes (such as the edit-mode selection) are ignored.
 
 .. _findunlinked-transformed:
@@ -35,7 +35,7 @@ The comparison can optionally include additional data layers to make the fingerp
 Transformed Copies
 ------------------
 
-Find Unlinked also finds copies that were moved, rotated or scaled and then had those transforms applied (:kbd:`Ctrl+A`), so their mesh data no longer looks the same as the original's. This is on by default; you can turn it off with **Xform** in the redo/F9 panel.
+Find Unlinked also finds copies that were moved, rotated or scaled and then had those transforms applied (:kbd:`Ctrl+A`), so their mesh data no longer looks the same as the original's. This is on by default; you can turn it off with **Xform** |icon_fu_xform|, the last toggle next to **Find Unlinked**, or in the redo/F9 panel.
 
 * **Scale:** uniform scale of any size is found. Non-uniform scale is found up to **Max Stretch** (redo/F9 panel, default 1.33): the largest axis divided by the smallest. With the default, 1 × 1 × 1.3 is found and 1 × 1 × 1.5 is not, so a stretched box doesn't match a cube. Set it to 1 to find uniform scale only, or higher to include more stretched copies.
 * **Object scale counts too:** a copy is also found when it looks the same in the viewport, even if its mesh data alone doesn't. That happens when transforms were applied on an object that still has a non-uniform scale: the mesh comes out stretched or skewed, and the object scale cancels it out.
@@ -84,12 +84,12 @@ How to Use
 ----------
 
 #. Select one or more objects whose geometry you want to search for.
-#. Optionally adjust the **UV**, **Mat**, and **Attr** comparison toggles in the panel.
+#. Optionally adjust the toggles next to **Find Unlinked** in the panel: **UV**, **Mat** and **Attr** make the comparison stricter, **Xform** finds transformed copies.
 #. Click **Find Unlinked**.
 #. All matching unlinked objects in the scene are added to your selection.
 #. Use :doc:`linkselected` to link them all together, or :kbd:`Ctrl` + click **Find Unlinked** next time to find and link in one step.
 
-The UV, Mat, and Attr toggles (and **Xform**, **Max Stretch**, **Link** and the modifier choice) are also available in the redo/F9 panel after the operator runs, so you can adjust them and re-run immediately.
+The UV, Mat, Attr and Xform toggles (and **Max Stretch**, **Link** and the modifier choice) are also available in the redo/F9 panel after the operator runs, so you can adjust them and re-run immediately.
 
 .. note::
    The operator only searches visible objects in the active scene. Objects in disabled or excluded collections are ignored.
@@ -98,3 +98,20 @@ Typical Workflow
 ----------------
 
 This tool is most useful after importing assets from an external source, where objects that represent the same asset have been brought in as separate unlinked meshes. Run **Find Unlinked Duplicates** on one of them, then run **Link Selected** to convert all the matches into proper linked instances, or :kbd:`Ctrl` + click **Find Unlinked** to do both at once. Because transformed copies are found too, this also works on scenes where every copy had its transforms applied.
+
+.. |icon_fu_uv| image:: images/Icon_FindUnlinked_UV.png
+   :height: 30px
+   :width: 30px
+   :align: middle
+.. |icon_fu_mat| image:: images/Icon_FindUnlinked_Materials.png
+   :height: 30px
+   :width: 30px
+   :align: middle
+.. |icon_fu_attr| image:: images/Icon_FindUnlinked_Attributes.png
+   :height: 30px
+   :width: 30px
+   :align: middle
+.. |icon_fu_xform| image:: images/Icon_FindUnlinked_Xform.png
+   :height: 30px
+   :width: 30px
+   :align: middle

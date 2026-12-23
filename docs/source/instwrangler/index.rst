@@ -35,9 +35,9 @@ About Instance Wrangler
   * :doc:`applymodifiers`
   * :doc:`selectlinked`
   * :doc:`linkselected`
+  * :doc:`findunlinked`
   * :doc:`unlink`
   * :doc:`groupunlink`
-  * :doc:`findunlinked`
   * :doc:`deactivateselected`
   * :doc:`selectchildren`
 
