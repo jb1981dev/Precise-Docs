@@ -1,11 +1,11 @@
 # Instance Wrangler Documentation Status
 
-> Last audited: November 29, 2026
-> Docs version: 1.2.0 (branch `iw-docs-1.2`)
-> Addon version: **1.2.0** (branch `release-1.2.0-fixes`, commit `a315fb8`)
+> Last audited: December 23, 2026
+> Docs version: 1.2.1 (branch `iw-docs-1.2`)
+> Addon version: **1.2.1** (branch `feat/find-unlinked-xform`; 1.2.0 was never released, so 1.2.1 is the first 1.2 release)
 
 This file tracks which pages are up to date and what still needs to be made.
-The text of every page matches the 1.2.0 addon; what remains is media.
+The text of every page matches the 1.2.1 addon; what remains is media.
 
 ---
 
@@ -13,7 +13,7 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 
 | Page | File | Status | Notes |
 |---|---|---|---|
-| Version History | `iwversions.rst` | ✅ Up to date | 1.2.0 entry includes the release fixes |
+| Version History | `iwversions.rst` | ✅ Up to date | 1.2.1 entry (first 1.2 release) includes the release fixes and Find Unlinked transformed copies / Find and Link |
 | Getting Started | `usingtheaddon.rst` | ✅ Up to date | Extension install, updating, access points (header toolbar shown in `user_interface.gif`), preferences with Toolset Management image |
 | Multi Transform | `multitransform.rst` | ⚠️ Media missing | Text complete, incl. Alt Reset on Set buttons and Bypass Children. No GIF for include toggles, Set button modifier keys or Bypass Children |
 | Advanced Copy | `advancedcopy.rst` | ⚠️ Media missing | Beginner page: operators, merge options, common settings (Apply MT details in a dropdown), naming, collection, next steps. No GIF for Make Child |
@@ -28,7 +28,7 @@ The text of every page matches the 1.2.0 addon; what remains is media.
 | Link Selected | `linkselected.rst` | ✅ Up to date | Empty as active object now documented |
 | Unlink | `unlink.rst` | ✅ Up to date | |
 | Group Unlink | `groupunlink.rst` | ✅ Up to date | |
-| Find Unlinked Duplicates | `findunlinked.rst` | ⚠️ Media missing | Overview GIF and YouTube video (both commented out) |
+| Find Unlinked Duplicates | `findunlinked.rst` | ⚠️ Media missing | Text incl. Transformed Copies, Max Stretch and Find and Link (Ctrl). Overview GIF and YouTube video (both commented out); no GIF for Find and Link |
 | Deactivate Selected | `deactivateselected.rst` | ✅ Up to date | |
 | Select Children | `selectchildren.rst` | ✅ Up to date | |
 | Cycle Data | `cycledata.rst` | ✅ Up to date | |
@@ -64,7 +64,7 @@ Without a placeholder, add a new `.. figure::` (inside a `.. dropdown::` like th
 - Every addon change that alters behaviour described in the docs needs a docs change on the
   addon's docs branch, and a line in the version's entry in `iwversions.rst` (bug fixes under **Fixes**).
 - Every addon change gets its own version number (see "Versioning" in the addon's `DEVELOPMENT.md`),
-  so each version from 1.2.1 on gets its own entry in `iwversions.rst`.
+  so each version after 1.2.1 (the first 1.2 release) gets its own entry in `iwversions.rst`.
 - Site-wide changes (CSS, `conf.py`, root `index.rst`) go on `main` first, then `main` is merged
   into `iw-docs-1.2` and `GAT_Release`.
 - Pages are grouped by addon panel. A new tool page goes in its category page (`advancedcopy.rst`,
