@@ -4,13 +4,20 @@
 Deep Rename
 ===========
 
-The **Deep Rename** tool renames selected objects **and** their underlying
-datablocks (mesh, curve, etc.) simultaneously using a flexible naming pattern.
-This keeps object names and data names in sync during batch-renaming.
+**Deep Rename** renames the selected objects **and** their data (mesh, curve and so on) in one go, with numbering and name patterns. Blender keeps object and data names separate, so renaming an object normally leaves its mesh with the old name; Deep Rename keeps them in sync.
 
-In Blender, object names and datablock names are independent — renaming an
-object via the outliner leaves its mesh/curve data with the old name. Deep Rename
-solves this by updating both at once.
+How to Use
+----------
+
+#. Select the objects. The **active** object is number 1.
+#. Click **Deep Rename**. A dialog opens with the active object's name, and a **live preview** of the new object and data name.
+#. Type the new name, using the tokens below for numbers and original names.
+#. Click **OK** or press :kbd:`Enter`.
+
+*Example:* type ``Prop_##``, set **Numbering** to **Selection**, and three objects become ``Prop_01``, ``Prop_02``, ``Prop_03``.
+
+.. note::
+   **Numbering** is **Datablock Group** by default: the number restarts for each mesh, so linked copies of one mesh are numbered 01, 02, … and the next mesh starts at 01 again. To number every object in the selection in turn, choose **Selection**.
 
 .. dropdown:: Animation: Deep Rename Basics and UI
    :open:
@@ -25,29 +32,32 @@ solves this by updating both at once.
 
    *Deep Rename User Interface (IW v1.2)*
 
-How to Use
-----------
+Name Patterns
+-------------
 
-#. Select one or more objects. The active object is always treated as #1.
-#. Click **Deep Rename**.
-#. A dialog opens with a text field pre-filled with the active object's name.
-   A **live preview** shows the resulting object and datablock name as you type.
-#. Build your pattern by typing directly or clicking the token buttons
-   (Clear ×, \*, %, #). The **Clear** button resets the pattern to blank.
-#. Choose the **Separator** character used between token elements
-   (None, Underscore, Dash, Dot, or Tilde).
-#. Choose the **Numbering** scope — across the full selection, or restarting
-   within each shared datablock group.
-#. Optionally enable **Extend to all datablock users** to also rename
-   non-selected scene objects sharing the same datablocks.
-#. Click **OK** or press :kbd:`Enter` to apply.
+Type the tokens, or click the **\***, **%** and **#** buttons next to the field. **×** clears the field.
 
-Naming Pattern Tokens
----------------------
+.. list-table::
+   :header-rows: 1
+   :widths: 16 38 46
 
-The text field supports tokens that are replaced with actual names at runtime.
-Click the **\***, **%**, or **#** buttons to insert them, or type them directly.
-Token buttons use the current **Separator** setting to join elements.
+   * - Token
+     - Becomes
+     - Example
+   * - plain text
+     - itself
+     - ``MyProp`` → ``MyProp``
+   * - ``*``
+     - the object's current name
+     - ``*_Collision`` on ``Box`` → ``Box_Collision``
+   * - ``%``
+     - the data's current name
+     - ``%_LOD0`` on an object with mesh ``Rock`` → ``Rock_LOD0``
+   * - ``#``, ``##``, ``###``
+     - a number, padded to that many digits
+     - ``Asset_###`` → ``Asset_001``, ``Asset_002``, …
+
+Tokens can be combined, for example ``*_%_##``.
 
 .. dropdown:: Animation: Deep Rename Wildcards
    :open:
@@ -57,40 +67,6 @@ Token buttons use the current **Separator** setting to join elements.
 
    *Deep Rename Wildcards (IW v1.2)*
 
-``*`` (Asterisk)
-    For **object names**: replaced with the object's original name.
-
-    For **datablock names**: replaced with the datablock's own original name
-    (not an arbitrary object's name). This ensures shared datablocks get
-    predictable names regardless of which object is active.
-
-    *Example:* ``*_Dead`` on object ``Tree`` → object ``Tree_Dead``,
-    datablock ``Tree_Dead`` (or ``Shrub_Dead`` if the data was named
-    ``Shrub``).
-
-``%`` (Percent)
-    Replaced with the **original datablock name**, both for object and
-    datablock names. Useful for inserting the data name into object names.
-
-    *Example:* ``%_##`` on two objects with datablocks ``Cube`` and ``Sphere``
-    → ``Cube_01``, ``Sphere_01``.
-
-.. warning::
-
-   Using both ``*`` and ``%`` in the same pattern causes a warning:
-   they are redundant for datablock names and only ``%`` is applied
-   at the data level. Object names still use both as expected.
-
-``#``, ``##``, ``###``, etc. (Hash signs)
-    A 1-based index, zero-padded to the number of hash characters. The
-    active object is always #1.
-
-    * ``#`` → ``1``, ``2``, ``3``, ...
-    * ``##`` → ``01``, ``02``, ``03``, ...
-    * ``###`` → ``001``, ``002``, ``003``, ...
-
-    *Example:* ``Asset_###`` → ``Asset_001``, ``Asset_002``, ``Asset_003``.
-
 .. dropdown:: Animation: Deep Rename Numbering using hash signs
    :open:
 
@@ -99,99 +75,43 @@ Token buttons use the current **Separator** setting to join elements.
 
    *Deep Rename numbering (IW v1.2)*
 
-You can combine all three tokens in one pattern, or provide a static name
-with no tokens at all.
+.. dropdown:: How do * and % name the data itself?
 
-.. note::
+   * ``*`` in a **data** name becomes the data's own original name, not the object's. That way a mesh shared by several objects gets a predictable name, whichever object is active. *Example:* ``*_Dead`` on object ``Tree`` whose mesh is named ``Shrub``: object ``Tree_Dead``, mesh ``Shrub_Dead``.
+   * ``%`` becomes the original data name in both the object name and the data name. Use it to put the data name into object names.
+   * Using both ``*`` and ``%`` shows a warning: for data names they mean the same thing, so only ``%`` is applied there. Object names still use both.
 
-   The token buttons also act as **toggles**: clicking ``*`` or ``%``
-   again removes the token from the pattern if it already exists.
-   The ``#`` button stacks additional hash characters for deeper padding.
+.. dropdown:: What do the token buttons do exactly?
 
-Numbering Scope
----------------
+   * Clicking ``*`` or ``%`` again **removes** that token from the pattern.
+   * Clicking ``#`` again adds another ``#`` for more digits.
+   * The buttons put the chosen **Separator** between the token and the text next to it. Text you type yourself is never changed.
 
-Two numbering modes control how the ``#`` token resolves:
+Dialog Options
+--------------
 
-``Selection``
-    ``#`` counts across the full ordered selection. The active object is #1.
+**Numbering** (Datablock Group)
+    * **Selection:** ``#`` counts through the whole selection, the active object first.
+    * **Datablock Group:** ``#`` restarts for each shared mesh (or other data). *Example:* ``%_##`` on two linked ``Cube`` objects and two linked ``Sphere`` objects gives ``Cube_01``, ``Cube_02``, ``Sphere_01``, ``Sphere_02``.
 
-``Datablock Group``
-    ``#`` restarts for each shared datablock group. Ideal for renaming linked
-    instances like ``Cube_01``, ``Cube_02``, ``Sphere_01``, ``Sphere_02``
-    within one multi-selection.
+**Separator** (``_``)
+    The character placed between tokens and text: none, ``_``, ``-``, ``.`` or ``~``. Changing it updates the pattern straight away.
 
-Separator Control
------------------
+**Extend to all datablock users** (off)
+    Also renames objects that are **not selected** but share data with the selected ones, so every user of a mesh gets a matching name.
 
-The **Separator** dropdown controls which character is inserted between
-tokens when using the \*, %, and # buttons, and is also used to render
-separators in the pattern itself. Changing the separator updates the
-text field in real time — switching to **None** strips separators
-adjacent to wildcards, and switching to any real separator re-inserts
-them at the correct positions.
+.. dropdown:: How does changing the Separator update my pattern?
 
-The separator only affects button-inserted tokens — text you type
-manually is untouched.
+   The separators next to tokens are replaced with the new one. Choosing **None** removes them; choosing a separator again puts it back in the right places. Text you typed yourself is left alone.
 
-Choices: **None** (no separator), **Underscore** (``_``), **Dash** (``-``),
-**Dot** (``.``), and **Tilde** (``~``). Default is Underscore.
+.. dropdown:: What happens when names clash?
 
-Extend to All Datablock Users
------------------------------
+   If a new data name already exists, or several different meshes would get the same name (for example the plain name ``MyProp``), a number is added automatically: ``MyProp_1``, ``MyProp_2`` (with the chosen separator). The dialog shows a warning when this happens, and the preview shows the final names before you click **OK**.
 
-When enabled, the operation also includes scene objects that share datablocks
-with the selected objects but are not themselves selected. This ensures all
-users of a shared datablock get consistent names.
+More Examples
+-------------
 
-Examples
---------
-
-**Example 1: Rename with Index**
-
-Pattern: ``Prop_##``  — Numbering: Selection
-
-Result on three objects:
-    * ``Prop_01``
-    * ``Prop_02``
-    * ``Prop_03``
-
-**Example 2: Preserve Original Name + Add Suffix**
-
-Pattern: ``*_Collision``
-
-If the objects are named ``Box``, ``Sphere``, and ``Cone``:
-
-Result:
-    * ``Box_Collision``
-    * ``Sphere_Collision``
-    * ``Cone_Collision``
-
-**Example 3: Datablock Token + Group Numbering**
-
-Pattern: ``%_##``  — Numbering: Datablock Group
-
-If the selection contains two ``Cube`` instances and two ``Sphere`` instances:
-
-Result:
-    * ``Cube_01``, ``Cube_02``
-    * ``Sphere_01``, ``Sphere_02``
-
-**Example 4: Static Name (No Tokens)**
-
-Pattern: ``MyProp``
-
-All objects and datablocks are renamed to ``MyProp``. If name conflicts
-occur, implicit numbers are added automatically (e.g., ``MyProp_1``,
-``MyProp_2``).
-
-Live Preview & Warnings
------------------------
-
-The dialog shows a live preview of the active object's new **Object** and
-**Data** names, updating as you type or change settings.
-
-If the pattern causes datablock name conflicts (for example, a static name
-that collides with an existing datablock), a warning appears indicating
-that implicit numbering will be added to resolve the conflict. The preview
-reflects these resolved names so you can verify them before committing.
+* ``*_Collision`` on ``Box``, ``Sphere`` and ``Cone`` → ``Box_Collision``, ``Sphere_Collision``, ``Cone_Collision``.
+* ``%_##`` with **Datablock Group** on two linked ``Cube`` and two linked ``Sphere`` objects → ``Cube_01``, ``Cube_02``, ``Sphere_01``, ``Sphere_02``.
+* ``Prop_##`` with **Selection** → ``Prop_01``, ``Prop_02``, ``Prop_03``.
+* ``MyProp`` (no tokens) → every object and its data is named ``MyProp``, with a number added where names clash.
