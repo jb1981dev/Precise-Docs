@@ -29,16 +29,16 @@ Which Mode Do I Need?
    :header-rows: 1
    :widths: 22 38 40
 
-   * - Mode (icon)
+   * - Mode
      - You choose the target by
      - Good for
-   * - `Selection <Selection Target_>`_ (arrow)
+   * - |icon_tm_sel| `Selection <Selection Target_>`_
      - selecting it together with the source
      - replacing a few placeholders you can click on
-   * - `Set Target <Manual Target (Set Target)_>`_ (eyedropper)
+   * - |icon_tm_set| `Set Target <Manual Target (Set Target)_>`_
      - storing one object with **Set Target**
      - updating the same object or proxy again and again
-   * - `Find <Find Target (Search)_>`_ (magnifying glass)
+   * - |icon_tm_find| `Find <Find Target (Search)_>`_
      - typing a name or pattern
      - many targets at once, LODs, or syncing every instance of an asset
 
@@ -273,3 +273,18 @@ is reduced to one mesh with all modifiers baked.
 .. raw:: html
 
    <script src="../_static/js/demo-videos.js"></script>
+
+.. |icon_tm_sel| image:: images/Icon_TargetMode_Selection.png
+   :height: 30px
+   :width: 30px
+   :align: middle
+
+.. |icon_tm_set| image:: images/Icon_TargetMode_SetTarget.png
+   :height: 30px
+   :width: 30px
+   :align: middle
+
+.. |icon_tm_find| image:: images/Icon_TargetMode_Find.png
+   :height: 30px
+   :width: 30px
+   :align: middle
