@@ -1,14 +1,23 @@
 Copy Name (Object ↔ Data)
 ===========================
 
-These two buttons are powerful utilities for managing the names of your objects and their associated **Object Data**. In scenes with many linked duplicates, keeping names consistent is crucial for organization. These tools allow you to quickly enforce a clear naming convention across entire instance groups.
+Two buttons that copy a name between an object and its data (mesh, curve and so on), so instances and their shared mesh can carry one clear name:
+
+* **→ Data-Block:** gives the data the **object's** name.
+* **← Object:** gives the object its **data's** name.
 
 .. raw:: html
 
    <iframe width="700" height="395" src="https://www.youtube.com/embed/5G4moaQi-X0?si=UKAu8jSyMsYRzxDy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   <div style="height: 1.5em;"></div>
 
-* **← Object:** This copies the name of the object's data-block to the object itself. This is used to propagate or "sync" that master name across multiple selected instances.
-* **→ Data-Block:** This copies the name of the selected object to its underlying data-block. This is useful for establishing the "master" name for an entire set of instances.
+How to Use
+----------
+
+#. Select the objects.
+#. Click **→ Data-Block** or **← Object**.
+
+Both work on every selected object. Objects without data, such as empties, are skipped.
 
 .. dropdown:: Animation: Copy Name
    :open:
@@ -18,26 +27,20 @@ These two buttons are powerful utilities for managing the names of your objects 
 
    *Using Copy Name to sync names of objects and data blocks across multiple instances.*
 
-Workflow: Consistent Naming for Instances
--------------------------------------------
+Example: Name a Set of Instances
+--------------------------------
 
-This workflow is perfect for cleaning up a scene where you've placed many instances without worrying about their names.
+You have dozens of linked rocks named ``Sphere.001``, ``Sphere.034`` and so on:
 
-Let's say you have dozens of linked rocks named ``Sphere.001``, ``Sphere.034``, etc., and you want to rename them all consistently.
+#. Rename one rock in the Outliner, for example to ``Rock_Large_01``.
+#. With only that rock selected, click **→ Data-Block**: the mesh all rocks share is now ``Rock_Large_01`` too.
+#. Select all the rocks (select one and use :doc:`selectlinked`).
+#. Click **← Object**: all rocks are named after the mesh.
 
-#. **Step 1: Set the Source Name**
-   Find one representative instance and give it a clear, descriptive name in the Outliner, for example, **``Rock_Large_01``**.
+Blender doesn't allow two objects with the same name, so the rocks become ``Rock_Large_01``, ``Rock_Large_01.001``, ``Rock_Large_01.002`` and so on.
 
-#. **Step 2: Copy Name to Data-Block**
-   With only that one renamed object selected, click the **→ Data-Block** button. The shared data-block for all the rock instances is now also named **``Rock_Large_01``**.
-
-#. **Step 3: Select All Instances**
-   Now, select all the rock instances that need renaming. You can do this quickly by selecting your source rock and using the **Select Linked** tool.
-
-#. **Step 4: Sync Name to Objects**
-   With all the instances selected, click the **← Object** button. Every selected object's name will instantly be updated to match the data-block's name.
-
-In just a few clicks, you have synced the names of all your instances, creating a much cleaner and more organized scene.
+.. tip::
+   Use **→ Data-Block** with one object per mesh. With several selected instances of one mesh, the mesh is renamed once for each of them, and the last one wins. For numbered names on objects and data at once, use :doc:`deeprename`.
 
 .. dropdown:: Animation: Copy Name workflow
    :open:
