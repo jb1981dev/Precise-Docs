@@ -67,16 +67,16 @@ Options
 
 The toggles to the right of **Find Unlinked** in the panel; hover over one to see its name.
 
-**UV** |icon_fu_uv|
+|icon_fu_uv| **UV**
     Copies must also have the same UV maps. Off by default.
 
-**Mat** |icon_fu_mat|
+|icon_fu_mat| **Mat**
     Copies must also have the same materials. Off by default.
 
-**Attr** |icon_fu_attr|
+|icon_fu_attr| **Attr**
     Copies must also have the same attributes, such as color attributes and other per-vertex or per-face data. Off by default.
 
-**Xform** |icon_fu_xform|
+|icon_fu_xform| **Xform**
     Also find copies that were moved, rotated, scaled or stretched and then applied. On by default. Turn it off to find only copies whose mesh data is exactly the same as your object's.
 
 After a run, the redo/F9 panel has the same toggles plus:
