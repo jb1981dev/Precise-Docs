@@ -7,35 +7,27 @@ Multi Transform
    :class: iw-panel-image
    :alt: The Multi Transform panel: X/Y/Z rows, Pos/Rot/Scale columns, Set buttons and the Relative, Active Leads and Bypass Children toggles
 
-The **Multi Transform** panel provides a powerful and precise way to manipulate the position, rotation, and scale of multiple objects simultaneously. It's designed for workflows that demand accurate, numeric input, offering a level of control that goes beyond Blender's standard interactive tools.
+**Multi Transform** moves, rotates and scales all selected objects at once by typing numbers: set them all to an exact value, or change each by the same amount.
 
-The panel is organized into a grid layout, with each row corresponding to a transform **axis** (X, Y, and Z). This allows you to view and edit the Position, Rotation, and Scale values for a specific axis all in one place. This structure is controlled by a powerful set of modes, allowing for both standard independent editing and an **Active Leads Mode** which uses the active object as a group pivot.
+The grid has a row per axis (**X**, **Y**, **Z**) and a column per transform (**Pos**, **Rot**, **Scale**), so everything for one axis sits on one line.
+
+Its values are also used by :doc:`advancedcopy` to place new copies (**Apply Multi Transform**), which is how the :ref:`patterns <acdemos-patterns>` are made.
 
 .. The clear makes the video start below the panel image instead of next to it.
 .. raw:: html
 
    <div style="clear: both;"></div>
    <iframe width="700" height="395" src="https://www.youtube.com/embed/TcjOvJjajvQ?si=HoJK9LkZfPZ27_8A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   <div style="height: 1.5em;"></div>
 
-.. tip::
-   **Demo videos:** :ref:`acdemos-patterns` shows spirals, wings and other patterns made by repeating an
-   :doc:`advancedcopy` with **Apply Multi Transform**.
+How to Use
+----------
 
-UI Controls Explained
------------------------
+#. Select the objects.
+#. Type the values in the grid.
+#. Click **Set P**, **Set R** or **Set S** to apply one column, or **Set All** to apply all three.
 
-The panel is organized as a grid. On the left is a column of **axis toggles**. To the right are three value columns — one each for **Position**, **Rotation**, and **Scale**.
-
-* **Include Toggles (Pos / Rot / Scale):** The top cell of each value column is a toggle button that controls whether that transform type is included in **Set All** operations. For example, disabling **Rot** means clicking **Set All** will only apply Position and Scale, leaving each object's rotation untouched. These toggles also affect the **Apply Multi Transform** option in :doc:`advancedcopy`. The buttons also support modifier keys for quick value operations — see `Toggle Buttons`_ below.
-* **Axis Toggles (X / Y / Z):** Each row on the left side filters which axes are affected. Disabling **Z** means the Z-axis value will never be written, regardless of which Set button you click. These buttons also support modifier keys.
-* **Value Fields:** The nine input fields in the grid hold the target values for each axis and transform type. Right-click any field for per-cell operations — see `Right-Click Menu`_ below.
-* **Set Buttons:** The row below the grid contains the action buttons:
-    * **Set All:** Applies all included transform types to the selection at once.
-    * **Set P / Set R / Set S:** Applies only Position, Rotation, or Scale respectively, ignoring the Pos/Rot/Scale include toggles.
-* **Mode Toggles:**
-    * **Relative:** Switches between Absolute and Relative modes. See `Relative Toggle`_ below.
-    * **Active Leads:** Switches to a mode where the active object acts as a pivot for the selection. See `Active Leads Mode`_ below.
-    * **Bypass Children** (the small icon button after Active Leads, on by default): when a parent and its children are both selected, only the parent is transformed and the children follow it. Turn it off to transform the selected children as well. See the note under `Set Buttons`_.
+*Example:* type ``2`` in the **Pos** field of row **X** and click **Set P**: every selected object moves 2 m along X. **Relative** is on by default, so values are **added** to what the objects already have. Turn it off to put every object **at** X = 2 instead (see `Relative Toggle`_).
 
 .. dropdown:: Animation: Set All
    :open:
@@ -45,109 +37,24 @@ The panel is organized as a grid. On the left is a column of **axis toggles**. T
 
    Using Set All to set position, rotation and scale at the same time (IW v1.0).
 
-Set Buttons
------------
+The Panel
+---------
 
-The four Set buttons (**Set All**, **Set P**, **Set R**, **Set S**) support these modifier keys:
+* **Value fields:** the nine numbers to apply. Right-click one for actions on that single value (`Right-Click Menu`_).
+* **Set All / Set P / Set R / Set S:** apply the values. **Set All** applies only the columns that are switched on; **Set P**, **Set R** and **Set S** always apply their own column.
+* **X / Y / Z** (left): switch an axis on or off. An axis that is off is never changed.
+* **Pos / Rot / Scale** (top): switch a column on or off for **Set All** (and for **Apply Multi Transform** in :doc:`advancedcopy`).
+* **Relative** (on): add the values to the current ones, or set them exactly (`Relative Toggle`_).
+* **Active Leads** (off): move, rotate and scale the selection as one group around the active object (`Active Leads Mode`_).
+* **Bypass Children** (the icon button at the end, on): when a parent and its children are both selected, only the parent is transformed and the children follow it (`Parents and Children`_).
 
-:kbd:`LMB`
-    **Set** — applies the current values to the selection.
-
-:kbd:`Ctrl`
-    **Get** — reads the active object's current transform into the value fields (respects axis toggles). Works with any rotation mode. With **Relative** on, the transform is read relative to the object's parent.
-
-:kbd:`Alt`
-    **Reset** — resets the transform of the selected objects themselves (not the value fields). **Set P**, **Set R** and **Set S** reset their own channel on all three axes.
-
-    * **Relative off:** objects reset to the world origin — Position 0, Rotation 0°, Scale 1.
-    * **Relative on:** objects reset to their parent's transform. Objects without a parent reset to the world origin.
-
-For **Set All**, all three shortcuts also respect the **Pos / Rot / Scale include toggles** — only the enabled transform types are affected.
-
-After a Reset, the redo/F9 panel shows a **Reset Relative to Parent** toggle, so you can switch between the two reset targets afterwards.
-
-Get and Reset are also in each Set button's right-click menu — see `Right-Click Menu`_ below.
-
-.. note::
-   When a parent and its children are both selected, **Set** only transforms the parent by default; the children follow it. Turn off the **Bypass Children** toggle (icon button next to Active Leads) to transform the selected children as well. **Reset** resets every selected object, parents first.
-
-With **Bypass Children** off (and Active Leads off — see `Active Leads Mode`_ for that case), the selected children are handled parents first:
-
-* **Relative:** each child gets the change on top of what it inherits from its parent.
-* **Absolute position:** every selected object is put on the entered world coordinate, children included.
-* **Absolute rotation and scale:** each object's own values are set. For a child these are relative to its parent, so it ends up with its parent's rotation or scale plus the entered values.
-
-Toggle Buttons
---------------
-
-The six toggle buttons — **X**, **Y**, **Z** (row toggles) and **Pos**, **Rot**, **Scale** (column toggles) — are operator buttons that support modifier keys operating directly on their associated value fields, without changing the toggle state:
-
-:kbd:`LMB`
-    **Toggle** — enables or disables the row or column.
-
-:kbd:`Shift`
-    **Round** — snaps the associated value fields to the nearest clean step: 0.5 m for Position, 1° for Rotation, 0.1 for Scale.
-
-:kbd:`Ctrl`
-    **Invert** — negates the associated values (sign flip for Position and Rotation).
-
-:kbd:`Alt`
-    **Reset** — resets the associated value fields to their defaults: Position → 0, Rotation → 0°, Scale → 1.
-
-For the **axis row buttons** (X / Y / Z), Round / Invert / Reset apply across all three transform types for that axis, but only the columns currently enabled by the Pos / Rot / Scale include toggles are affected.
-
-For the **column buttons** (Pos / Rot / Scale), Round / Invert / Reset apply to all three values in that column, but only the rows currently enabled by the X / Y / Z axis toggles are affected.
-
-Round, Invert and Reset are also in each toggle's right-click menu — see `Right-Click Menu`_ below.
-
-.. dropdown:: Animation: Toggle button operations
-   :open:
-
-   .. figure:: images/multitransform_gridoperations.gif
-      :align: left
-
-   Using various Toggle Button modifier key operations (round, invert, reset) (IW v1.2).
-
-Right-Click Menu
------------------
-
-Right-clicking a Multi Transform button or field adds its operations to the bottom of Blender's context menu. For buttons, these are the same as their modifier-key clicks, and the menu shows the matching key, so it doubles as a reminder of the shortcuts.
-
-**Value fields** — per-cell operations:
-
-* **Set** *field* **to Selection** — applies this single value to all selected objects (respects Relative and Active Leads modes).
-* **Get** *field* **from Active** — reads this single value from the active object into the field.
-* **Round** *field* — snaps the value to the nearest clean step.
-* **Invert** *field* — negates the value.
-* **Reset** *field* — resets the value to its default (0 for Position and Rotation, 1 for Scale).
-
-**Set buttons** (Set All, Set P, Set R, Set S) — see `Set Buttons`_:
-
-* **Get … from Active** (:kbd:`Ctrl`) — reads the active object's transform into the value fields.
-* **Reset … of Selection** (:kbd:`Alt`) — resets the selected objects' transforms.
-
-**Toggle buttons** (X / Y / Z, Pos / Rot / Scale) — see `Toggle Buttons`_:
-
-* **Round … Values** (:kbd:`Shift`), **Invert … Values** (:kbd:`Ctrl`), **Reset … Values** (:kbd:`Alt`) — act on the values of that row or column.
-
-.. dropdown:: Animation: Right-click menu
-   :open:
-
-   .. figure:: images/multitransform_rightmouse.gif
-      :align: left
-
-   Using per-cell operations in the right-click menu (IW v1.2).
-
+The buttons also have quick actions on :kbd:`Shift`, :kbd:`Ctrl` and :kbd:`Alt` (`Quick Actions`_).
 
 Relative Toggle
-------------------
-The **Relative** toggle lets you switch between relative and absolute transform mode.
+---------------
 
-* **Absolute Mode** (``Relative`` disabled): This mode sets the transform values to the **exact numbers** you enter. It's perfect for aligning objects to a specific coordinate.
-    * Example: To align all selected objects to a height of 5 meters, you would disable ``Relative``, enter ``5.0`` in the Z position field, and click **Set**.
-
-* **Relative Mode** (``Relative`` enabled): This mode **adds** (or multiplies for scale) the entered values to each object's current transform. It's ideal for nudging a selection of objects while preserving their existing arrangement.
-    * Example: To move all selected objects 2 units to the right, you would enable ``Relative``, enter ``2.0`` in the X position field, and click **Set**.
+* **Relative on** (default): the values are **added** to each object's current transform (for scale: multiplied). Use it to nudge a selection while keeping its arrangement. *Example:* ``2`` in X position and **Set P** moves everything 2 m to the right.
+* **Relative off** (absolute): objects get **exactly** the values you enter. Use it to line objects up. *Example:* ``5`` in Z position and **Set P** puts everything at a height of 5 m.
 
 .. dropdown:: Animations: Position, Rotation & Scale
    :open:
@@ -168,22 +75,17 @@ The **Relative** toggle lets you switch between relative and absolute transform 
    Setting the scale in absolute and relative mode and using the axis rows (IW v1.0).
 
 Active Leads Mode
-----------------------
+-----------------
 
-Enabling **Active Leads** makes the **active object** the pivot point for the entire selection, like a lead dancer guiding their partners.
- 
-* **Position:** The entire group moves rigidly to place the active object at the target coordinates.
-* **Rotation:** Followers **orbit** around the active object as it rotates to its new orientation.
-* **Scale:** The active object is scaled by the specified factor, and all followers scale with it, moving further from or closer to the leader proportionally.
+With **Active Leads** on, the **active object** leads and the rest of the selection follows, like a lead dancer guiding their partners:
 
-**Relative Toggle:** offers a lot of flexibility in Active Leads mode.
+* **Position:** the whole group moves rigidly, so that the active object ends up at the values.
+* **Rotation:** the others **orbit** around the active object as it turns.
+* **Scale:** the active object scales, and the others scale with it, moving further from or closer to it.
 
-* **Relative Mode Off (Absolute Mode):** You are setting an **absolute target** for the leader, and the followers will arrange themselves around it.
-* **Relative Mode On:** In this mode, the UI values represent an **incremental change** that is applied to the active object, and the followers move with it in a parented fashion with each click.
+With **Relative** off, the values are the active object's target, and the others arrange themselves around it. With **Relative** on, each click applies the values as a change to the active object, and the others move with it as if parented to it.
 
-**Parents and children:** The active object can also be a child whose selected parent would normally be bypassed. It still leads: the change is worked out from the active object and applied to its selected parents, and it comes along with them. With **Bypass Children** off in Relative mode, the selected children get the change on top of what they inherit, the active object included. In Absolute mode, Bypass Children makes no difference: the active object lands on the values and the rest follows.
-
-**See it in action:** several demos in :ref:`acdemos-patterns` use Active Leads to twist copies around a helper object.
+Several :ref:`pattern demos <acdemos-patterns>` use Active Leads to twist copies around a helper object.
 
 .. dropdown:: Animations: Active Leads
    :open:
@@ -202,3 +104,89 @@ Enabling **Active Leads** makes the **active object** the pivot point for the en
       :align: left
 
    Use Active Leads to scale objects as a group, using the active object as the group pivot (IW v1.0).
+
+.. dropdown:: What if the active object is a child in the selection?
+
+   It still leads, even when its selected parent would normally be bypassed: the change is worked out from the active object and applied to its selected parents, and it comes along with them. With **Bypass Children** off in Relative mode, the selected children get the change on top of what they inherit, the active object included. In Absolute mode, Bypass Children makes no difference: the active object lands on the values and the rest follows.
+
+Parents and Children
+--------------------
+
+When a parent and its children are both selected, **Set** only transforms the parent by default, and the children follow it. Turn off **Bypass Children** (the icon button after Active Leads) to transform the selected children as well. **Reset** always resets every selected object, parents first.
+
+.. dropdown:: How are selected children transformed with Bypass Children off?
+
+   With Active Leads off (for Active Leads, see `Active Leads Mode`_), the selected children are handled parents first:
+
+   * **Relative:** each child gets the change on top of what it inherits from its parent.
+   * **Absolute position:** every selected object is put on the entered world coordinate, children included.
+   * **Absolute rotation and scale:** each object's own values are set. For a child these are relative to its parent, so it ends up with its parent's rotation or scale plus the entered values.
+
+Quick Actions
+-------------
+
+Hold a key while clicking a button. Every quick action is also in the button's right-click menu, with its key next to it, so you don't need to remember them.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 24 24 24
+
+   * - Button
+     - :kbd:`Shift`
+     - :kbd:`Ctrl`
+     - :kbd:`Alt`
+   * - **Set All / P / R / S**
+     - —
+     - **Get:** read the active object's values into the fields
+     - **Reset** the selected objects
+   * - **X / Y / Z**, **Pos / Rot / Scale**
+     - **Round** the row's or column's values
+     - **Invert** them
+     - **Reset** them
+
+.. dropdown:: What exactly do Get and Reset do on the Set buttons?
+
+   * **Get** (:kbd:`Ctrl`) reads the active object's current transform into the value fields, only for the axes that are switched on. It works with any rotation mode. With **Relative** on, the transform is read relative to the object's parent.
+   * **Reset** (:kbd:`Alt`) resets the transform of the **selected objects** themselves, not the value fields. **Set P**, **Set R** and **Set S** reset their own channel on all three axes.
+
+     * **Relative off:** objects reset to the world origin: Position 0, Rotation 0°, Scale 1.
+     * **Relative on:** objects reset to their parent's transform. Objects without a parent reset to the world origin.
+
+     After a Reset, the redo/F9 panel has a **Reset Relative to Parent** toggle, so you can switch between the two afterwards.
+
+   * For **Set All**, Get and Reset only touch the columns that are switched on (Pos / Rot / Scale).
+
+.. dropdown:: What exactly do Round, Invert and Reset do on the toggles?
+
+   They change the **values** in the fields, not the toggle itself:
+
+   * **Round** (:kbd:`Shift`) snaps to the nearest clean step: 0.5 m for Position, 1° for Rotation, 0.1 for Scale.
+   * **Invert** (:kbd:`Ctrl`) flips the sign (Position and Rotation).
+   * **Reset** (:kbd:`Alt`) sets the defaults: Position 0, Rotation 0°, Scale 1.
+
+   An **axis button** (X / Y / Z) acts on its row, but only in the columns that are switched on. A **column button** (Pos / Rot / Scale) acts on its column, but only in the rows that are switched on.
+
+.. dropdown:: Animation: Toggle button operations
+   :open:
+
+   .. figure:: images/multitransform_gridoperations.gif
+      :align: left
+
+   Using various Toggle Button modifier key operations (round, invert, reset) (IW v1.2).
+
+Right-Click Menu
+----------------
+
+Right-click a Multi Transform button or field: its actions are added at the bottom of Blender's context menu. For buttons these are the quick actions above, with their key shown. For a **value field**, they act on that single value:
+
+* **Set** *field* **to Selection** — apply just this value to the selected objects (Relative and Active Leads apply).
+* **Get** *field* **from Active** — read just this value from the active object.
+* **Round**, **Invert** or **Reset** *field* — as with the toggle buttons, for this one value.
+
+.. dropdown:: Animation: Right-click menu
+   :open:
+
+   .. figure:: images/multitransform_rightmouse.gif
+      :align: left
+
+   Using per-cell operations in the right-click menu (IW v1.2).
