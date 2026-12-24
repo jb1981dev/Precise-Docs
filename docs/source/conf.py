@@ -15,6 +15,10 @@ html_short_title = 'Precise Tools'
 html_show_sourcelink = False
 html_show_sphinx = False
 
+# Images with a width or scale are not wrapped in a link to the image file: none of
+# the docs images needs one (a click-to-enlarge could use the pt-anim lightbox later).
+html_scaled_image_link = False
+
 extensions = [
     'sphinx.ext.duration',
     'sphinx.ext.doctest',

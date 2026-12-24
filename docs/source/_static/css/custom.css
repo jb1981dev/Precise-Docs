@@ -58,10 +58,10 @@ readthedocs-flyout {
     background: transparent;
 }
 
-/* Panel images (class iw-panel-image) float next to the intro text; on narrow
+/* Panel images (class pt-panel-image) float next to the intro text; on narrow
    screens they sit above the text instead of squeezing it into a narrow column. */
 @media screen and (max-width: 768px) {
-    img.iw-panel-image {
+    img.pt-panel-image {
         float: none !important;
         display: block;
         margin: 0 0 1.5em 0 !important;
@@ -76,30 +76,30 @@ iframe[src*="youtube.com/embed"] {
     aspect-ratio: 16 / 9;
 }
 
-/* Text with an image beside it (container iw-side-by-side): the image sits right of
+/* Text with an image beside it (container pt-side-by-side): the image sits right of
    the text, and below it on narrow screens. */
-.rst-content .iw-side-by-side {
+.rst-content .pt-side-by-side {
     display: flex;
     gap: 24px;
     align-items: flex-start;
 }
-.rst-content .iw-side-by-side > .iw-side-text,
-.rst-content .iw-side-by-side > figure {
+.rst-content .pt-side-by-side > .pt-side-text,
+.rst-content .pt-side-by-side > figure {
     flex: 1 1 0;      /* text and image share the width 50/50 */
     min-width: 0;
 }
-.rst-content .iw-side-by-side > figure {
+.rst-content .pt-side-by-side > figure {
     margin: 0 0 1em 0;
 }
-.rst-content .iw-side-by-side > figure img {
+.rst-content .pt-side-by-side > figure img {
     width: 100% !important;
     height: auto;
 }
 @media screen and (max-width: 768px) {
-    .rst-content .iw-side-by-side {
+    .rst-content .pt-side-by-side {
         flex-direction: column;
     }
-    .rst-content .iw-side-by-side > figure {
+    .rst-content .pt-side-by-side > figure {
         max-width: 100%;
     }
 }
