@@ -1,0 +1,260 @@
+/* pt-anim clips and their lightbox (see _ext/pt_anim.py and js/pt-anim.js). */
+
+.rst-content figure.pt-anim {
+    margin: 0 0 1.5em 0;
+}
+
+/* One clip floats next to the text at a reduced size. */
+.rst-content figure.pt-anim--float {
+    float: right;
+    clear: right;
+    width: 45%;
+    margin: 0.3em 0 1em 1.5em;
+}
+.rst-content figure.pt-anim--float.pt-anim--left {
+    float: left;
+    clear: left;
+    margin: 0.3em 1.5em 1em 0;
+}
+/* The text after a floating clip wraps around it (the theme clears text after a figure). */
+.rst-content figure.pt-anim--float + * {
+    clear: none;
+}
+/* Boxes after a floating clip get narrower instead of running under it. */
+.rst-content figure.pt-anim--float ~ details.sd-dropdown,
+.rst-content figure.pt-anim--float ~ .admonition {
+    overflow: hidden;
+}
+/* A section with a floating clip ends below it, so the next heading starts on its own. */
+.rst-content section:has(> figure.pt-anim--float)::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Several clips side by side; they play together. */
+.rst-content .pt-anim-group {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 1.5em 0;
+}
+.rst-content .pt-anim-group > figure.pt-anim {
+    flex: 1 1 0;
+    min-width: 180px;
+    margin: 0;
+}
+
+.pt-anim__frame,
+.pt-lightbox__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #2b2b2b;
+    line-height: 0;
+}
+.pt-anim__frame {
+    cursor: zoom-in;
+}
+.pt-anim__video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.rst-content figure.pt-anim figcaption {
+    margin-top: 0.4em;
+    font-size: 85%;
+    line-height: 1.4;
+    color: #6a6a6a;
+    text-align: left;
+}
+
+/* The control bar: on a page clip it shows on hover, focus or while paused, and always on
+   touch screens; in the lightbox it always shows. */
+.pt-anim__controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 6px 4px 6px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.65));
+    line-height: normal;
+    opacity: 0;
+    transition: opacity 0.15s;
+    cursor: default;
+}
+.pt-anim__frame:hover .pt-anim__controls,
+.pt-anim__frame:focus-within .pt-anim__controls,
+.pt-anim:not(.is-playing) .pt-anim__controls,
+.pt-anim.is-scrubbing .pt-anim__controls,
+.pt-lightbox .pt-anim__controls {
+    opacity: 1;
+}
+@media (hover: none) {
+    .pt-anim__controls {
+        opacity: 1;
+    }
+}
+.pt-anim__btn {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+.pt-anim__btn:hover,
+.pt-anim__btn:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+}
+.pt-anim__btn svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+.pt-anim__track {
+    position: relative;
+    flex: 1 1 auto;
+    height: 20px;
+    margin: 0 6px;
+    cursor: pointer;
+    touch-action: none;
+}
+.pt-anim__track::before,
+.pt-anim__fill {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    height: 4px;
+    border-radius: 2px;
+}
+.pt-anim__track::before {
+    right: 0;
+    background: rgba(255, 255, 255, 0.35);
+}
+.pt-anim__fill {
+    width: 0;
+    background: #fff;
+}
+.pt-anim__track:hover::before,
+.pt-anim__track:hover .pt-anim__fill,
+.is-scrubbing .pt-anim__track::before,
+.is-scrubbing .pt-anim__fill {
+    top: 7px;
+    height: 6px;
+}
+.pt-anim__track:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* The lightbox: the clip at its real size on a darkened page. */
+.pt-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.82);
+}
+.pt-lightbox[hidden] {
+    display: none;
+}
+html.pt-lightbox-open {
+    overflow: hidden;
+}
+.pt-lightbox__box {
+    margin: 0;
+    max-width: 94vw;
+}
+.pt-lightbox__video {
+    display: block;
+    cursor: pointer;
+}
+.pt-lightbox__box figcaption {
+    margin-top: 0.6em;
+    font-size: 90%;
+    line-height: 1.4;
+    color: #ddd;
+}
+.pt-lightbox__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+}
+.pt-lightbox__close svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Narrow screens: every clip full width, no lightbox. */
+@media screen and (max-width: 768px) {
+    .rst-content figure.pt-anim--float {
+        float: none;
+        width: 100%;
+        margin: 0 0 1.5em 0;
+    }
+    .pt-anim__open {
+        display: none;
+    }
+    .pt-anim__frame {
+        cursor: pointer;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pt-anim__controls {
+        transition: none;
+    }
+}
+
+/* Lightbox: caption with the clip number, and the previous / next buttons. */
+.pt-lightbox__box figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+}
+.pt-lightbox__count {
+    flex: none;
+    color: #aaa;
+}
+.pt-lightbox__nav {
+    position: absolute;
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    margin-top: -28px;
+    padding: 8px;
+    border-radius: 50%;
+}
+.pt-lightbox__nav svg {
+    width: 40px;
+    height: 40px;
+}
+.pt-lightbox__prev {
+    left: 16px;
+}
+.pt-lightbox__next {
+    right: 16px;
+}
+.pt-lightbox__nav[disabled] {
+    opacity: 0.25;
+    cursor: default;
+    background: transparent;
+}
+.pt-lightbox__nav[hidden] {
+    display: none;
+}
