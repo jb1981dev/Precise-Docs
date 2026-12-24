@@ -4,7 +4,7 @@ Multi Transform
 .. image:: images/IW_UI_Panel_MultiTransform.png
    :width: 313px
    :align: left
-   :class: iw-panel-image
+   :class: pt-panel-image
    :alt: The Multi Transform panel: X/Y/Z rows, Pos/Rot/Scale columns, Set buttons and the Relative, Active Leads and Bypass Children toggles
 
 **Multi Transform** moves, rotates and scales all selected objects at once by typing numbers: set them all to an exact value, or change each by the same amount.
@@ -23,19 +23,15 @@ Its values are also used by :doc:`advancedcopy` to place new copies (**Apply Mul
 How to Use
 ----------
 
+.. pt-anim:: multitransform_setall
+
+   Set All sets position, rotation and scale at once (IW v1.0).
+
 #. Select the objects.
 #. Type the values in the grid.
 #. Click **Set P**, **Set R** or **Set S** to apply one column, or **Set All** to apply all three.
 
 *Example:* type ``2`` in the **Pos** field of row **X** and click **Set P**: every selected object moves 2 m along X. **Relative** is on by default, so values are **added** to what the objects already have. Turn it off to put every object **at** X = 2 instead (see `Relative Toggle`_).
-
-.. dropdown:: Animation: Set All
-   :open:
-
-   .. figure:: images/multitransform_setall.gif
-      :align: left
-
-   Using Set All to set position, rotation and scale at the same time (IW v1.0).
 
 The Panel
 ---------
@@ -56,23 +52,11 @@ Relative Toggle
 * **Relative on** (default): the values are **added** to each object's current transform (for scale: multiplied). Use it to nudge a selection while keeping its arrangement. *Example:* ``2`` in X position and **Set P** moves everything 2 m to the right.
 * **Relative off** (absolute): objects get **exactly** the values you enter. Use it to line objects up. *Example:* ``5`` in Z position and **Set P** puts everything at a height of 5 m.
 
-.. dropdown:: Animations: Position, Rotation & Scale
-   :open:
+.. pt-anim:: multitransform_position multitransform_rotation multitransform_scale
 
-   .. figure:: images/multitransform_position.gif
-      :align: left
-
-   Setting the position in absolute and relative mode and using the axis rows (IW v1.0).
-
-   .. figure:: images/multitransform_rotation.gif
-      :align: left
-
-   Setting the rotation in absolute and relative mode and using the axis rows (IW v1.0).
-
-   .. figure:: images/multitransform_scale.gif
-      :align: left
-
-   Setting the scale in absolute and relative mode and using the axis rows (IW v1.0).
+   Position, absolute and relative (IW v1.0).
+   Rotation, absolute and relative (IW v1.0).
+   Scale, absolute and relative (IW v1.0).
 
 Active Leads Mode
 -----------------
@@ -87,23 +71,11 @@ With **Relative** off, the values are the active object's target, and the others
 
 Several :ref:`pattern demos <acdemos-patterns>` use Active Leads to twist copies around a helper object.
 
-.. dropdown:: Animations: Active Leads
-   :open:
+.. pt-anim:: multitransform_activeleadspos multitransform_activeleadsrot multitransform_activeleadsscale
 
-   .. figure:: images/multitransform_activeleadspos.gif
-      :align: left
-
-   Use Active Leads to move objects as a group, using the active object as the group pivot (IW v1.0).
-
-   .. figure:: images/multitransform_activeleadsrot.gif
-      :align: left
-
-   Use Active Leads to rotate objects as a group, using the active object as the group pivot (IW v1.0).
-
-   .. figure:: images/multitransform_activeleadsscale.gif
-      :align: left
-
-   Use Active Leads to scale objects as a group, using the active object as the group pivot (IW v1.0).
+   Moving a group around the active object (IW v1.0).
+   Rotating a group around the active object (IW v1.0).
+   Scaling a group around the active object (IW v1.0).
 
 .. dropdown:: What if the active object is a child in the selection?
 
@@ -144,6 +116,10 @@ Hold a key while clicking a button. Every quick action is also in the button's r
      - **Invert** them
      - **Reset** them
 
+.. pt-anim:: multitransform_gridoperations
+
+   Round, invert and reset on the toggle buttons (IW v1.2).
+
 .. dropdown:: What exactly do Get and Reset do on the Set buttons?
 
    * **Get** (:kbd:`Ctrl`) reads the active object's current transform into the value fields, only for the axes that are switched on. It works with any rotation mode. With **Relative** on, the transform is read relative to the object's parent.
@@ -166,27 +142,15 @@ Hold a key while clicking a button. Every quick action is also in the button's r
 
    An **axis button** (X / Y / Z) acts on its row, but only in the columns that are switched on. A **column button** (Pos / Rot / Scale) acts on its column, but only in the rows that are switched on.
 
-.. dropdown:: Animation: Toggle button operations
-   :open:
-
-   .. figure:: images/multitransform_gridoperations.gif
-      :align: left
-
-   Using various Toggle Button modifier key operations (round, invert, reset) (IW v1.2).
-
 Right-Click Menu
 ----------------
+
+.. pt-anim:: multitransform_rightmouse
+
+   The per-field actions in the right-click menu (IW v1.2).
 
 Right-click a Multi Transform button or field: its actions are added at the bottom of Blender's context menu. For buttons these are the quick actions above, with their key shown. For a **value field**, they act on that single value:
 
 * **Set** *field* **to Selection** — apply just this value to the selected objects (Relative and Active Leads apply).
 * **Get** *field* **from Active** — read just this value from the active object.
 * **Round**, **Invert** or **Reset** *field* — as with the toggle buttons, for this one value.
-
-.. dropdown:: Animation: Right-click menu
-   :open:
-
-   .. figure:: images/multitransform_rightmouse.gif
-      :align: left
-
-   Using per-cell operations in the right-click menu (IW v1.2).

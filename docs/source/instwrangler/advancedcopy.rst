@@ -5,7 +5,7 @@ Advanced Copy
 .. image:: images/IW_UI_Panel_AdvancedCopy.png
    :width: 313px
    :align: left
-   :class: iw-panel-image
+   :class: pt-panel-image
    :alt: The Advanced Copy panel: Linked, Unlinked and Merged Copy, H Merge, Merge options, Target settings, Name and Collection
 
 **Advanced Copy** duplicates your selection, with more control than Blender's own duplicate:
@@ -111,9 +111,9 @@ The row of toggles under **Merged Copy**. They only affect `Merged Copy`_ and `H
     Welds overlapping vertices and removes loose geometry from the merged mesh.
 
 |icon_normals| **Unify Normals**
-    .. container:: iw-side-by-side
+    .. container:: pt-side-by-side
 
-       .. container:: iw-side-text
+       .. container:: pt-side-text
 
           Recalculates the normals so they all point outwards, for consistent shading before export. Blender's recalculation isn't always perfect, so check the result.
 

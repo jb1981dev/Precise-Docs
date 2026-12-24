@@ -7,7 +7,7 @@ Instance Management
 .. image:: images/IW_UI_Panel_InstanceManagement.png
    :width: 313px
    :align: left
-   :class: iw-panel-image
+   :class: pt-panel-image
    :alt: The Instance Management panel: Apply Transforms, Modifier Sync, Apply Modifiers, Select Linked, Link Selected, Find Unlinked, Unlink, Group Unlink, Deactivate Selected and Select Children
 
 The **Instance Management** panel gathers the tools for working with linked duplicates (instances): apply transforms and modifiers to every instance at once, select, link and unlink instances, and find duplicates that should be instances.

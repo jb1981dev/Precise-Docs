@@ -19,7 +19,7 @@ Snowflake Tree
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_snowflaketree.jpg">
      <source src="../_static/videos/ac_mt_snowflaketree.mp4" type="video/mp4">
@@ -32,7 +32,7 @@ Wings
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_wings.jpg">
      <source src="../_static/videos/ac_mt_wings.mp4" type="video/mp4">
@@ -45,7 +45,7 @@ Curves
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_curves.jpg">
      <source src="../_static/videos/ac_mt_curves.mp4" type="video/mp4">
@@ -58,7 +58,7 @@ Shrinking Spiral
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_shrinkingspiral.jpg">
      <source src="../_static/videos/ac_mt_shrinkingspiral.mp4" type="video/mp4">
@@ -71,7 +71,7 @@ Necklace
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_necklace.jpg">
      <source src="../_static/videos/ac_mt_necklace.mp4" type="video/mp4">
@@ -84,7 +84,7 @@ Animations
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_animations.jpg">
      <source src="../_static/videos/ac_mt_animations.mp4" type="video/mp4">
@@ -97,7 +97,7 @@ Circle Pattern
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_circlepattern.jpg">
      <source src="../_static/videos/ac_mt_circlepattern.mp4" type="video/mp4">
@@ -110,7 +110,7 @@ Fractalicious
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_fractalicious.jpg">
      <source src="../_static/videos/ac_mt_fractalicious.mp4" type="video/mp4">
@@ -123,7 +123,7 @@ Weird Movement
 
 .. raw:: html
 
-   <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+   <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
           style="aspect-ratio: 1080 / 900; height: auto;"
           poster="../_static/videos/posters/ac_mt_weirdmovement.jpg">
      <source src="../_static/videos/ac_mt_weirdmovement.mp4" type="video/mp4">

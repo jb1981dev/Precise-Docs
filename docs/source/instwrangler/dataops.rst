@@ -7,7 +7,7 @@ Data Ops
 .. image:: images/IW_UI_Panel_DataOps.png
    :width: 313px
    :align: left
-   :class: iw-panel-image
+   :class: pt-panel-image
    :alt: The Data Ops panel: Deep Rename and Deep Delete, Cycle Data with Prev, Next and Random, and the Object and Data-Block name buttons
 
 The **Data Ops** panel works on the data behind your objects: rename or delete objects together with their data, swap an object's data for another to audition variants, and keep object and data names in sync.

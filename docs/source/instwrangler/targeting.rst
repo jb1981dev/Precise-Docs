@@ -67,7 +67,7 @@ Select the objects to replace, then :kbd:`Shift`-click the source so it is the a
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 884; height: auto;"
              poster="../_static/videos/posters/ac_target_selection.jpg">
         <source src="../_static/videos/ac_target_selection.mp4" type="video/mp4">
@@ -105,7 +105,7 @@ Make the object you want to replace active and click **Set Target** (or the eyed
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 884; height: auto;"
              poster="../_static/videos/posters/ac_target_set.jpg">
         <source src="../_static/videos/ac_target_set.mp4" type="video/mp4">
@@ -153,7 +153,7 @@ Type a name or pattern in the **Search** field; every object that matches is a t
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 884; height: auto;"
              poster="../_static/videos/posters/ac_target_find_basics.jpg">
         <source src="../_static/videos/ac_target_find_basics.mp4" type="video/mp4">
@@ -168,7 +168,7 @@ Type a name or pattern in the **Search** field; every object that matches is a t
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 884; height: auto;"
              poster="../_static/videos/posters/ac_target_find_adv.jpg">
         <source src="../_static/videos/ac_target_find_adv.mp4" type="video/mp4">
@@ -183,7 +183,7 @@ Type a name or pattern in the **Search** field; every object that matches is a t
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 900; height: auto;"
              poster="../_static/videos/posters/ac_sync.jpg">
         <source src="../_static/videos/ac_sync.mp4" type="video/mp4">
@@ -245,7 +245,7 @@ is reduced to one mesh with all modifiers baked.
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 900; height: auto;"
              poster="../_static/videos/posters/ac_target_advancedops_1.jpg">
         <source src="../_static/videos/ac_target_advancedops_1.mp4" type="video/mp4">
@@ -260,7 +260,7 @@ is reduced to one mesh with all modifiers baked.
 
    .. raw:: html
 
-      <video class="iw-demo" muted loop playsinline controls preload="none" width="100%"
+      <video class="pt-demo" muted loop playsinline controls preload="none" width="100%"
              style="aspect-ratio: 1080 / 900; height: auto;"
              poster="../_static/videos/posters/ac_target_advancedops_2.jpg">
         <source src="../_static/videos/ac_target_advancedops_2.mp4" type="video/mp4">
