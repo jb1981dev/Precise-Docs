@@ -16,6 +16,7 @@ sphinx:
   configuration: docs/source/conf.py
   fail_on_warning: true
   
-formats:
-  - pdf
-  - epub
+# Only the website (HTML) is built. Uncomment to also offer PDF and EPUB downloads.
+# formats:
+#   - pdf
+#   - epub
