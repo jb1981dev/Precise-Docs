@@ -38,13 +38,10 @@ How to Use
 #. Click **Linked Copy**, **Unlinked Copy**, **Merged Copy** or **H Merge**.
 #. The new objects are selected. Change the options afterwards in the redo/F9 panel if needed.
 
-.. dropdown:: Animation: Overview
-   :open:
+.. pt-anim:: advancedCopy_Overview
+   :inline:
 
-   .. figure:: images/advancedCopy_Overview.gif
-      :align: left
-
-   *Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.*
+   Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.
 
 .. note::
    **Apply Multi Transform** is on by default: the values in the :doc:`multitransform` panel are applied to the copies. If your copies jump away or turn, that's why. Set those values to zero, or turn **Multi Transform** off in the Advanced Copy panel, to copy in place.
@@ -67,17 +64,13 @@ Both keep hierarchies, modifiers and boolean setups working on the copies, and s
 Merged Copy
 -----------
 
+.. pt-anim:: advancedCopy_Merged_Pivot
+
+   The pivot is determined by the active object or the bounding box center.
+
 **Merged Copy** turns all selected objects into **one new mesh**: meshes, curves, surfaces, grease pencil and text objects are duplicated, converted and joined, with all modifiers applied. Your originals stay untouched. Use it for proxy models, game-engine exports or 3D printing.
 
 The new object's origin is the **active object's** location.
-
-.. dropdown:: Animation: Merged pivot
-   :open:
-
-   .. figure:: images/advancedCopy_Merged_Pivot.gif
-      :align: left
-
-   *The pivot is determined by the active object or the bounding box center.*
 
 .. dropdown:: What ends up in the merged mesh?
 
@@ -119,9 +112,10 @@ The row of toggles under **Merged Copy**. They only affect `Merged Copy`_ and `H
 
           The animation was recorded in version 1.1, so the panel in it is outdated: the Unify Normals toggle has since moved to the merge options row (the icon in front of its name).
 
-       .. figure:: images/advancedCopy_Merged_Normals.gif
-          :width: 350px
-          :alt: Merged Copy with and without Unify Normals
+       .. pt-anim:: advancedCopy_Merged_Normals
+          :inline:
+
+          Merged Copy with and without Unify Normals.
 
 |icon_rotscale| **Apply Rotation & Scale**
     Bakes the rotation and scale of every source object into the merged mesh, so the result has a rotation of 0° and a scale of 1. When off, the merged mesh takes on the rotation and scale of the active object instead. The position is not affected either way.
@@ -213,15 +207,11 @@ Repeat a copy with a small rotation or offset to build patterns: see :ref:`acdem
 Include Children
 ----------------
 
+.. pt-anim:: advancedCopy_IncludeChildren
+
+   Include children makes it very easy to duplicate hierarchies.
+
 When on (default), the children of every selected object are copied too, all the way down. When off, only the selected objects are copied.
-
-.. dropdown:: Animation: Include Children
-   :open:
-
-   .. figure:: images/advancedCopy_IncludeChildren.gif
-      :align: left
-
-   *Include children makes it very easy to duplicate hierarchies.*
 
 .. dropdown:: What happens to a selected child when Include Children is off?
 
@@ -251,18 +241,14 @@ With **Skip Active** and `Include Children`_ both on, the copies are parented to
 Clear Parents
 -------------
 
+.. pt-anim:: advancedCopy_ClearParents
+
+   Toggling clear parents will either flatten or maintain a hierarchical structure on new copies.
+
 Off by default.
 
 * **Linked Copy & Unlinked Copy:** when off, the copies keep the original parent-child hierarchy. When on, they are unparented from each other: a 'flat' set of new objects.
 * **Merged Copy:** when off, the merged object is parented to the parent of the original selection (the active object's parent, or a parent all selected objects share). When on, it gets no parent.
-
-.. dropdown:: Animation: Clear Parents
-   :open:
-
-   .. figure:: images/advancedCopy_ClearParents.gif
-      :align: left
-
-   *Toggling clear parents will either flatten or maintain a hierarchical structure on new copies.*
 
 .. note::
    **Clear Parents** and `Make Child`_ are greyed out and not used when **Use Target** is on: the copies then take the target's place in its hierarchy.
@@ -300,6 +286,10 @@ Naming and Collection
 Naming
 ------
 
+.. pt-anim:: advancedCopy_Name
+
+   Different ways of setting the name of the newly copied objects.
+
 By default the copies are named automatically:
 
 * **Linked Copy & Unlinked Copy:** a number at the end of the name counts up (`Smart Numbering`_): ``Cube_01`` becomes ``Cube_02``, ``Name_LOD0`` becomes ``Name_LOD1``. Without a number, Blender's usual ``.001`` is used.
@@ -309,14 +299,6 @@ To choose the name yourself, tick **Name** and type it:
 
 * **Plain text** is used for all new objects.
 * ``*`` stands for each source object's name: ``Prop_*_LOD0`` on ``Cube`` gives ``Prop_Cube_LOD0``.
-
-.. dropdown:: Animation: Naming
-   :open:
-
-   .. figure:: images/advancedCopy_Name.gif
-      :align: left
-
-   *Different ways of setting the name of the newly copied objects.*
 
 .. _Smart Numbering:
 
@@ -332,20 +314,16 @@ To choose the name yourself, tick **Name** and type it:
 Target Collection
 -----------------
 
+.. pt-anim:: advancedCopy_Collections
+
+   You can target collections for the new copies or handle it automatically in a reliable way.
+
 By default the copies go where you'd expect:
 
 * **Linked Copy & Unlinked Copy:** each copy goes into the same collection(s) as its original.
 * **Merged Copy & H Merge:** the new mesh goes into the collection of the active object (or the Scene Collection if there is none).
 
 To choose a collection yourself, tick **Collection** and pick one from the list: all new objects go there.
-
-.. dropdown:: Animation: Target Collection
-   :open:
-
-   .. figure:: images/advancedCopy_Collections.gif
-      :align: left
-
-   *You can target collections for the new copies or handle it automatically in a reliable way.*
 
 Next Steps
 ==========

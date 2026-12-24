@@ -21,13 +21,10 @@ How to Use
 
 The choices are all data-blocks of the same type in your ``.blend`` file, in **alphabetical order**: a mesh object cycles through meshes, a curve through curves. With several objects selected, each one cycles on its own, so you can mix types.
 
-.. dropdown:: Animation: Cycle Data
-   :open:
+.. pt-anim:: cycledata
+   :inline:
 
-   .. figure:: images/cycledata.gif
-      :align: left
-
-   *Cycling through object data on one or more objects.*
+   Cycling through object data on one or more objects.
 
 Options
 -------
@@ -41,20 +38,16 @@ Options
 Filtering
 ---------
 
+.. pt-anim:: cycledata_filter
+
+   Using a filter to limit the range of cycled objects.
+
 Turn on **Filter** and type part of a name: only data-blocks whose name **contains** that text are used (not case-sensitive).
 
 * ``Rock`` cycles through ``Rock_001``, ``Rock_002``, ``My_Rock`` and so on.
 * ``v2`` cycles through ``Char_v2``, ``Prop_v2``, ``Asset_v2``.
 
 **Random** uses the filter too, and never gives an object the data it already has. *Example:* select ten objects, filter on ``Rock_`` and click **Random**: each gets a random rock.
-
-.. dropdown:: Animation: Filter
-   :open:
-
-   .. figure:: images/cycledata_filter.gif
-      :align: left
-
-   *Using a filter to limit the range of cycled objects.*
 
 Per-Object Groups (``%``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -85,17 +78,13 @@ With a plain filter, all objects share one list. To give **each object its own l
 Example Workflows
 -----------------
 
+.. pt-anim:: cycledata_staging
+
+   Auditioning trees and rocks and using the randomize and filter functionality.
+
 **Auditioning assets:** select a ``Tree_Placeholder`` and click **Next** repeatedly to try every tree model (``Tree_Oak``, ``Tree_Pine`` and so on) in place. Add a filter such as ``Tree_`` to skip everything that isn't a tree.
 
 **Random variation:** select many rocks, filter on ``Rock_`` and click **Random** for an instant natural mix.
-
-.. dropdown:: Animation: Auditioning assets
-   :open:
-
-   .. figure:: images/cycledata_staging.gif
-      :align: left
-
-   *Auditioning trees and rocks and using the randomize and filter functionality.*
 
 **Switching LODs:** filter on ``_LOD%``, select all objects and click **Next** or **Prev** to move each one to its own next or previous LOD.
 

@@ -25,11 +25,8 @@ Next to the button, you have three toggles to control exactly which transforms a
 
 You can use any combination of these toggles. For example, you can apply the scale of several objects while leaving their unique positions and rotations untouched.
 
-.. dropdown:: Animation: Apply Transforms
-   :open:
-
-   .. figure:: images/apply_transform_general.gif
-      :align: left
+.. pt-anim:: apply_transform_general
+   :inline:
 
    Applying transforms for rotation, scale and position on multiple instances.
 

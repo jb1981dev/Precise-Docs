@@ -19,18 +19,10 @@ How to Use
 .. note::
    **Numbering** is **Datablock Group** by default: the number restarts for each mesh, so linked copies of one mesh are numbered 01, 02, … and the next mesh starts at 01 again. To number every object in the selection in turn, choose **Selection**.
 
-.. dropdown:: Animation: Deep Rename Basics and UI
-   :open:
+.. pt-anim:: deeprename_basics deeprename_ui
 
-   .. figure:: images/deeprename_basics.gif
-      :align: left
-
-   *Basic operations using Deep Rename (IW v1.2)*
-
-   .. figure:: images/deeprename_ui.gif
-      :align: left
-
-   *Deep Rename User Interface (IW v1.2)*
+   Basic operations using Deep Rename (IW v1.2)
+   Deep Rename User Interface (IW v1.2)
 
 Name Patterns
 -------------
@@ -59,21 +51,10 @@ Type the tokens, or click the **\***, **%** and **#** buttons next to the field.
 
 Tokens can be combined, for example ``*_%_##``.
 
-.. dropdown:: Animation: Deep Rename Wildcards
-   :open:
+.. pt-anim:: deeprename_wildcards deeprename_numbering
 
-   .. figure:: images/deeprename_wildcards.gif
-      :align: left
-
-   *Deep Rename Wildcards (IW v1.2)*
-
-.. dropdown:: Animation: Deep Rename Numbering using hash signs
-   :open:
-
-   .. figure:: images/deeprename_numbering.gif
-      :align: left
-
-   *Deep Rename numbering (IW v1.2)*
+   Deep Rename Wildcards (IW v1.2)
+   Deep Rename numbering (IW v1.2)
 
 .. dropdown:: How do * and % name the data itself?
 

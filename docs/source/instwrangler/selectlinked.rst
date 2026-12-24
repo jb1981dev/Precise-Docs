@@ -20,13 +20,10 @@ The operator is straightforward:
 
 This is an **additive** process; the newly found objects will be added to your current selection without deselecting what you already have.
 
-.. dropdown:: Animation: Select Linked
-   :open:
+.. pt-anim:: select_linked
+   :inline:
 
-   .. figure:: images/select_linked.gif
-      :align: left
-
-   *Selecting one or multiple instance groups using Select Linked*
+   Selecting one or multiple instance groups using Select Linked
 
 Key Behavior
 ------------

@@ -32,13 +32,10 @@ Install the ``.zip`` of the new version the same way; it replaces the installed 
 Accessing the Tools
 -------------------
 
-.. dropdown:: Animation: The User Interface
-   :open:
+.. pt-anim:: user_interface
+   :inline:
 
-   .. figure:: images/user_interface.gif
-      :align: left
-
-   *The different areas of the Instance Wrangler user interface.*
+   The different areas of the Instance Wrangler user interface.
 
 Instance Wrangler's tools are available from four different locations. All of them share the same operators, so you can use whichever fits your workflow.
 

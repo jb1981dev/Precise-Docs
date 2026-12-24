@@ -19,13 +19,10 @@ How to Use
 
 You can sync several instance groups at once: select one object from each group (the one with the right modifiers) and click **Modifier Sync**.
 
-.. dropdown:: Animation: Global Sync
-   :open:
+.. pt-anim:: modifier_sync_general
+   :inline:
 
-   .. figure:: images/modifier_sync_general.gif
-      :align: left
-
-   *Global sync on groups of different types of instanced objects.*
+   Global sync on groups of different types of instanced objects.
 
 Sync Only Some Instances
 ------------------------
@@ -38,13 +35,10 @@ To give just a few instances the same modifiers, and leave the rest alone:
 
 Use this to make a variation from a subset of instances.
 
-.. dropdown:: Animation: Limited Sync
-   :open:
+.. pt-anim:: modifier_sync_limited
+   :inline:
 
-   .. figure:: images/modifier_sync_limited.gif
-      :align: left
-
-   *Limited sync on different groups of instances.*
+   Limited sync on different groups of instances.
 
 .. dropdown:: Which object's modifiers are copied?
 

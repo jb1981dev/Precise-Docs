@@ -17,13 +17,10 @@ How to Use
 #. Select two or more linked duplicates that you wish to separate into a new, independent group.
 #. Click the **Group Unlink** button.
 
-.. dropdown:: Animation: Group Unlink
-   :open:
+.. pt-anim:: groupunlink
+   :inline:
 
-   .. figure:: images/groupunlink.gif
-      :align: left
-
-   *Unlinking multiple instances from the rest of their instance groups while still keeping links between each other.*
+   Unlinking multiple instances from the rest of their instance groups while still keeping links between each other.
 
 The Result
 ----------

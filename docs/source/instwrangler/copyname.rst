@@ -19,13 +19,10 @@ How to Use
 
 Both work on every selected object. Objects without data, such as empties, are skipped.
 
-.. dropdown:: Animation: Copy Name
-   :open:
+.. pt-anim:: copy_name
+   :inline:
 
-   .. figure:: images/copy_name.gif
-      :align: left
-
-   *Using Copy Name to sync names of objects and data blocks across multiple instances.*
+   Using Copy Name to sync names of objects and data blocks across multiple instances.
 
 Example: Name a Set of Instances
 --------------------------------
@@ -42,10 +39,7 @@ Blender doesn't allow two objects with the same name, so the rocks become ``Rock
 .. tip::
    Use **→ Data-Block** with one object per mesh. With several selected instances of one mesh, the mesh is renamed once for each of them, and the last one wins. For numbered names on objects and data at once, use :doc:`deeprename`.
 
-.. dropdown:: Animation: Copy Name workflow
-   :open:
+.. pt-anim:: copy_name_advanced
+   :inline:
 
-   .. figure:: images/copy_name_advanced.gif
-      :align: left
-
-   *Demonstrating a scenario similar to what is described in the workflow example above.*
+   Demonstrating a scenario similar to what is described in the workflow example above.

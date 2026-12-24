@@ -1,4 +1,96 @@
 {
+  "advancedCopy_ClearParents": [
+    700,
+    600
+  ],
+  "advancedCopy_Collections": [
+    700,
+    600
+  ],
+  "advancedCopy_IncludeChildren": [
+    700,
+    600
+  ],
+  "advancedCopy_Merged_Normals": [
+    700,
+    600
+  ],
+  "advancedCopy_Merged_Pivot": [
+    700,
+    600
+  ],
+  "advancedCopy_Name": [
+    700,
+    600
+  ],
+  "advancedCopy_Overview": [
+    700,
+    600
+  ],
+  "apply_modifiers": [
+    700,
+    600
+  ],
+  "apply_transform_general": [
+    700,
+    600
+  ],
+  "copy_name": [
+    700,
+    600
+  ],
+  "copy_name_advanced": [
+    700,
+    600
+  ],
+  "cycledata": [
+    700,
+    600
+  ],
+  "cycledata_filter": [
+    700,
+    600
+  ],
+  "cycledata_staging": [
+    700,
+    600
+  ],
+  "deepdelete": [
+    700,
+    600
+  ],
+  "deeprename_basics": [
+    700,
+    600
+  ],
+  "deeprename_numbering": [
+    700,
+    600
+  ],
+  "deeprename_ui": [
+    700,
+    600
+  ],
+  "deeprename_wildcards": [
+    700,
+    600
+  ],
+  "groupunlink": [
+    700,
+    600
+  ],
+  "link_selected": [
+    700,
+    600
+  ],
+  "modifier_sync_general": [
+    700,
+    600
+  ],
+  "modifier_sync_limited": [
+    700,
+    600
+  ],
   "multitransform_activeleadspos": [
     700,
     600
@@ -32,6 +124,18 @@
     600
   ],
   "multitransform_setall": [
+    700,
+    600
+  ],
+  "select_linked": [
+    700,
+    600
+  ],
+  "unlink": [
+    700,
+    600
+  ],
+  "user_interface": [
     700,
     600
   ]
