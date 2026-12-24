@@ -1,5 +1,10 @@
 # Configuration file for the Sphinx documentation builder.
 
+import os
+import sys
+
+sys.path.insert(0, os.path.abspath('_ext'))
+
 # -- Project information
 
 project = 'Precise Tools Documentation'
@@ -25,6 +30,7 @@ extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.autosummary',
     'sphinx.ext.intersphinx',
+    'pt_anim',
 ]
 
 intersphinx_mapping = {
