@@ -24,6 +24,12 @@ html_show_sphinx = False
 # the docs images needs one (a click-to-enlarge could use the pt-anim lightbox later).
 html_scaled_image_link = False
 
+# Full product names for the version tags on clips (.. pt-anim:: ... :version: IW 1.2).
+pt_anim_products = {
+    'IW': 'Instance Wrangler',
+    'GAT': 'Game Asset Toolkit',
+}
+
 extensions = [
     'sphinx.ext.duration',
     'sphinx.ext.doctest',

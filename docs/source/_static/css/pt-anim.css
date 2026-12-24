@@ -70,6 +70,25 @@
     text-align: left;
 }
 
+/* The version a clip was recorded with, as a small tag after its caption. */
+.pt-anim__version {
+    display: inline-block;
+    padding: 0 0.45em;
+    border: 1px solid #dcdfe3;
+    border-radius: 3px;
+    background: #f1f3f5;
+    color: #5a5a5a;
+    font-size: 85%;
+    line-height: 1.5;
+    white-space: nowrap;
+    cursor: help;
+}
+.pt-lightbox__box .pt-anim__version {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ddd;
+}
+
 /* The control bar: on a page clip it shows on hover, focus or while paused, and always on
    touch screens; in the lightbox it always shows. */
 .pt-anim__controls {

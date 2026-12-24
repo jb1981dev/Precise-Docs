@@ -298,7 +298,13 @@
                video.videoHeight || +video.getAttribute("height")];
     var cap = clip.figure.querySelector("figcaption");
     var text = cap ? cap.textContent : "";
-    lb.caption.textContent = text;
+    // Copy the caption with its version tag, if any.
+    lb.caption.textContent = "";
+    if (cap) {
+      for (var n = cap.firstChild; n; n = n.nextSibling) {
+        lb.caption.appendChild(n.cloneNode(true));
+      }
+    }
     lb.el.setAttribute("aria-label", text || "Animation");
     var several = clips.length > 1;
     lb.count.textContent = several ? (i + 1) + " / " + clips.length : "";
