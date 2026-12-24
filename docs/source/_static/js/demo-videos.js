@@ -2,8 +2,11 @@
  *
  * - A unit is one video, or a row of clips (.pt-anim-group): the clips in a row start and
  *   stop together.
- * - A unit starts by itself when at least 60% of it is visible and no other unit is
- *   playing in view; it pauses when it scrolls (mostly) out of view.
+ * - A unit starts by itself when at least half of it is visible (of its height, or of the
+ *   window for a unit taller than the window). The playing unit is paused when it scrolls
+ *   (mostly) out of view, or handed over when another unit is clearly more in view.
+ * - At the end of the page, where the last units may never be in view enough, the lowest
+ *   unit on screen plays instead.
  * - Playing a video by hand pauses the other units, and it keeps playing until it leaves view.
  * - A video paused by hand is not restarted until it has left the view once; the other
  *   clips in its row keep playing.
@@ -28,36 +31,53 @@
       return;
     }
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var START_RATIO = 0.6;   // visible share needed to start by itself
+    var START_RATIO = 0.5;   // visible share needed to start by itself
     var KEEP_RATIO = 0.25;   // below this a playing unit is paused
-    var ratios = new Map();  // unit element -> visible share
+    var END_MARGIN = 80;     // px from the bottom of the page that count as "the end"
     var pausedByUser = new Set();
     var current = null;      // the unit that is playing
     var suspended = false;
 
-    // Units: a row of clips, or a single video.
+    // Units, in page order: a row of clips, or a single video.
     var units = [];
     var unitOf = new Map();
     videos.forEach(function (video) {
       var el = video.closest(".pt-anim-group") || video;
       var unit = units.filter(function (u) { return u.el === el; })[0];
       if (!unit) {
-        unit = { el: el, videos: [] };
+        unit = { el: el, videos: [], byUser: false };
         units.push(unit);
       }
       unit.videos.push(video);
       unitOf.set(video, unit);
     });
 
+    // Visible share, measured now: of the unit's height, or of the window for a unit
+    // taller than the window.
     function ratio(unit) {
-      return ratios.get(unit.el) || 0;
+      var r = unit.el.getBoundingClientRect();
+      var visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (visible <= 0 || r.height <= 0) {
+        return 0;
+      }
+      return Math.min(1, visible / Math.min(r.height, window.innerHeight));
     }
 
     function playing(unit) {
       return unit.videos.some(function (v) { return !v.paused; });
     }
 
+    function waiting(unit) {
+      return unit.videos.some(function (v) { return !pausedByUser.has(v); });
+    }
+
+    function atPageEnd() {
+      var doc = document.documentElement;
+      return window.innerHeight + window.scrollY >= doc.scrollHeight - END_MARGIN;
+    }
+
     function autoPause(unit) {
+      unit.byUser = false;
       unit.videos.forEach(function (video) {
         if (!video.paused) {
           video.dataset.autoPaused = "1";
@@ -68,41 +88,54 @@
 
     function start(unit) {
       unit.videos.forEach(function (video) {
-        if (pausedByUser.has(video)) {
+        if (pausedByUser.has(video) || !video.paused) {
           return;
         }
+        video.dataset.autoStarted = "1";
         var played = video.play();
         if (played && played.catch) {
-          played.catch(function () {});  // the browser may block autoplay; the poster stays
+          played.catch(function () {
+            delete video.dataset.autoStarted;  // the browser may block autoplay; the poster stays
+          });
         }
       });
+    }
+
+    // The unit that should play now, or null.
+    function choose() {
+      var candidates = units.filter(waiting);
+      if (atPageEnd()) {
+        var onScreen = candidates.filter(function (u) { return ratio(u) > 0; });
+        if (onScreen.length) {
+          return onScreen[onScreen.length - 1];  // the lowest one
+        }
+      }
+      var best = null;
+      candidates.forEach(function (unit) {
+        if (ratio(unit) >= START_RATIO && (!best || ratio(unit) > ratio(best))) {
+          best = unit;
+        }
+      });
+      return best;
     }
 
     function update() {
       if (suspended) {
         return;
       }
-      if (current && playing(current) && ratio(current) >= KEEP_RATIO) {
-        return;  // the playing unit is still in view: leave it
-      }
+      var target = reduceMotion ? null : choose();
       if (current && playing(current)) {
+        var inView = ratio(current) >= KEEP_RATIO;
+        if (inView && (current.byUser || !target || target === current)) {
+          return;  // keep it: started by hand, or nothing better to play
+        }
+        if (inView && !atPageEnd() && ratio(current) >= START_RATIO) {
+          return;  // still well in view: no hand-over in the middle of the page
+        }
         autoPause(current);
       }
-      if (reduceMotion) {
-        return;
-      }
-      var best = null;
-      units.forEach(function (unit) {
-        var waiting = unit.videos.some(function (v) { return !pausedByUser.has(v); });
-        if (!waiting || ratio(unit) < START_RATIO) {
-          return;
-        }
-        if (!best || ratio(unit) > ratio(best)) {
-          best = unit;
-        }
-      });
-      if (best) {
-        start(best);
+      if (target) {
+        start(target);
       }
     }
 
@@ -110,6 +143,11 @@
       video.addEventListener("play", function () {
         pausedByUser.delete(video);
         var unit = unitOf.get(video);
+        if (video.dataset.autoStarted) {
+          delete video.dataset.autoStarted;
+        } else {
+          unit.byUser = true;  // started by hand: keep it while it is in view
+        }
         current = unit;
         units.forEach(function (other) {
           if (other !== unit) {
@@ -126,10 +164,10 @@
       });
     });
 
+    // The observer only says when to look again; update() measures the units itself.
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        ratios.set(entry.target, entry.intersectionRatio);
-        if (entry.intersectionRatio === 0) {
+        if (!entry.isIntersecting) {
           var unit = units.filter(function (u) { return u.el === entry.target; })[0];
           if (unit) {
             unit.videos.forEach(function (v) { pausedByUser.delete(v); });
@@ -137,11 +175,24 @@
         }
       });
       update();
-    }, { threshold: [0, 0.1, 0.25, 0.4, 0.6, 0.75, 0.9, 1] });
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
 
     units.forEach(function (unit) {
       observer.observe(unit.el);
     });
+
+    // Scrolling (e.g. reaching the end of the page) doesn't always cross an observer
+    // threshold, so look again after every scroll, once per frame.
+    var queued = false;
+    window.addEventListener("scroll", function () {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          update();
+        });
+      }
+    }, { passive: true });
 
     api.suspend = function () {
       suspended = true;
