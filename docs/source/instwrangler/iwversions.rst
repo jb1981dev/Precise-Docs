@@ -66,6 +66,7 @@ New Access Points
 * **Popup Menu (:kbd:`Ctrl+Y`):** A floating popup with all toolsets, accessible anywhere in the 3D Viewport.
 * **Right-Click Context Menus:** All major operators are available in the Object Mode right-click menu. The Edit Mode menu holds the tools that are safe while editing: Unlink (stays in Edit Mode), Select Linked and Copy Name.
 * **Header Toolbar:** An IW logo button in the tool header toggles inline icon buttons; each opens a popover panel for its toolset.
+* **Help links:** A **?** button at the right of each toolset header opens its page of this documentation (hide them with **Show Help Buttons** in the preferences). Right-click any Instance Wrangler button or setting and choose **Online Manual** (or hover and press :kbd:`F1`) to open the page and section that explains it.
 
 Preferences
 ^^^^^^^^^^^

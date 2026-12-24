@@ -67,10 +67,18 @@ Redo Panel (F9)
 
 After running any operator, press :kbd:`F9` or expand the **Last Operator** panel in the viewport's bottom-left corner to adjust its settings. Most operators record their options here — for example, Multi Transform records axis toggles and values, and Advanced Copy records all placement and naming settings.
 
+Getting Help in Blender
+-----------------------
+
+* **? button:** click the **?** at the right of a toolset's header to open its page in this documentation.
+* **Online Manual:** right-click any Instance Wrangler button or setting and choose **Online Manual**, or hover over it and press :kbd:`F1`. This opens the page, and where there is one the section, that explains it.
+
+Don't need the **?** buttons? Turn off **Show Help Buttons** in the preferences.
+
 Preferences
 -----------
 
-Open the preferences via **Edit > Preferences > Add-ons**, find Instance Wrangler, and expand its entry. The preferences contain two sections: a short overview of where to find the tools, with buttons for this documentation and for reporting a bug, and the **Toolset Management** table.
+Open the preferences via **Edit > Preferences > Add-ons**, find Instance Wrangler, and expand its entry. The preferences contain two sections: a short overview of where to find the tools, with buttons for this documentation and for reporting a bug and the **Show Help Buttons** option, and the **Toolset Management** table.
 
 Toolset Management
 ^^^^^^^^^^^^^^^^^^
