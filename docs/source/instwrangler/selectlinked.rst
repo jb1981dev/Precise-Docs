@@ -12,6 +12,11 @@ Its purpose is to gather all instances of an asset at once, no matter where they
 How to Use
 ----------
 
+.. pt-anim:: select_linked
+   :version: IW 1.1
+
+   Selecting one or multiple instance groups using Select Linked
+
 The operator is straightforward:
 
 #. Select one or more objects in the viewport.
@@ -19,11 +24,6 @@ The operator is straightforward:
 #. The tool will inspect the **Object Data** of each object in your selection and then find and select every other **visible** object in the scene that shares that same data.
 
 This is an **additive** process; the newly found objects will be added to your current selection without deselecting what you already have.
-
-.. pt-anim:: select_linked
-   :inline:
-
-   Selecting one or multiple instance groups using Select Linked
 
 Key Behavior
 ------------

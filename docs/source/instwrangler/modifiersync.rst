@@ -14,18 +14,23 @@ Modifier Sync
 How to Use
 ----------
 
+.. pt-anim:: modifier_sync_general
+   :version: IW 1.1
+
+   Global sync on groups of different types of instanced objects.
+
 #. Select the object whose modifiers are right.
 #. Click **Modifier Sync**. Every other instance in the scene gets the same modifiers, selected or not.
 
 You can sync several instance groups at once: select one object from each group (the one with the right modifiers) and click **Modifier Sync**.
 
-.. pt-anim:: modifier_sync_general
-   :inline:
-
-   Global sync on groups of different types of instanced objects.
-
 Sync Only Some Instances
 ------------------------
+
+.. pt-anim:: modifier_sync_limited
+   :version: IW 1.1
+
+   Limited sync on different groups of instances.
 
 To give just a few instances the same modifiers, and leave the rest alone:
 
@@ -34,11 +39,6 @@ To give just a few instances the same modifiers, and leave the rest alone:
 #. Click **Modifier Sync**. Only the selected instances change.
 
 Use this to make a variation from a subset of instances.
-
-.. pt-anim:: modifier_sync_limited
-   :inline:
-
-   Limited sync on different groups of instances.
 
 .. dropdown:: Which object's modifiers are copied?
 

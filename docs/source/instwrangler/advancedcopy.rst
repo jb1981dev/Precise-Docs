@@ -34,14 +34,14 @@ The copies can be moved, turned and scaled straight away with the values of the 
 How to Use
 ==========
 
+.. pt-anim:: advancedCopy_Overview
+   :version: IW 1.1
+
+   Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.
+
 #. Select the objects to copy. Their children come along automatically (`Include Children`_).
 #. Click **Linked Copy**, **Unlinked Copy**, **Merged Copy** or **H Merge**.
 #. The new objects are selected. Change the options afterwards in the redo/F9 panel if needed.
-
-.. pt-anim:: advancedCopy_Overview
-   :inline:
-
-   Advanced copy will effortlessly copy or merge any type of object with ultimate control over the newly created object.
 
 .. note::
    **Apply Multi Transform** is on by default: the values in the :doc:`multitransform` panel are applied to the copies. If your copies jump away or turn, that's why. Set those values to zero, or turn **Multi Transform** off in the Advanced Copy panel, to copy in place.
@@ -65,6 +65,7 @@ Merged Copy
 -----------
 
 .. pt-anim:: advancedCopy_Merged_Pivot
+   :version: IW 1.1
 
    The pivot is determined by the active object or the bounding box center.
 
@@ -114,6 +115,7 @@ The row of toggles under **Merged Copy**. They only affect `Merged Copy`_ and `H
 
        .. pt-anim:: advancedCopy_Merged_Normals
           :inline:
+          :version: IW 1.1
 
           Merged Copy with and without Unify Normals.
 
@@ -208,6 +210,7 @@ Include Children
 ----------------
 
 .. pt-anim:: advancedCopy_IncludeChildren
+   :version: IW 1.1
 
    Include children makes it very easy to duplicate hierarchies.
 
@@ -242,6 +245,7 @@ Clear Parents
 -------------
 
 .. pt-anim:: advancedCopy_ClearParents
+   :version: IW 1.1
 
    Toggling clear parents will either flatten or maintain a hierarchical structure on new copies.
 
@@ -287,6 +291,7 @@ Naming
 ------
 
 .. pt-anim:: advancedCopy_Name
+   :version: IW 1.1
 
    Different ways of setting the name of the newly copied objects.
 
@@ -315,6 +320,7 @@ Target Collection
 -----------------
 
 .. pt-anim:: advancedCopy_Collections
+   :version: IW 1.1
 
    You can target collections for the new copies or handle it automatically in a reliable way.
 

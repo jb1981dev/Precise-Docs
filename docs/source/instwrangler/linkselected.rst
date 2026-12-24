@@ -10,15 +10,14 @@ The **Link Selected** tool makes all selected objects become linked duplicates (
 A More Powerful Link
 --------------------
 
-This tool is very similar to Blender's native :kbd:`Ctrl+L` > ``Link Object Data`` function, but with a crucial advantage: **it can automatically convert the type of the selected objects to match the source.**
-
-In Blender, you cannot directly link a Curve's data to a Mesh object. You would have to manually delete the Curve, create a new Mesh, copy all the transforms, and then link the data. Instance Wrangler automates this entire process in a single click.
-
 .. pt-anim:: link_selected
-   :inline:
+   :version: IW 1.1
 
    Linking object data from one object to one or more others, even between different object types.
 
+This tool is very similar to Blender's native :kbd:`Ctrl+L` > ``Link Object Data`` function, but with a crucial advantage: **it can automatically convert the type of the selected objects to match the source.**
+
+In Blender, you cannot directly link a Curve's data to a Mesh object. You would have to manually delete the Curve, create a new Mesh, copy all the transforms, and then link the data. Instance Wrangler automates this entire process in a single click.
 
 How It Works
 ------------

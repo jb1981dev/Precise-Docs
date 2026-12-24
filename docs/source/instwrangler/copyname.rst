@@ -14,18 +14,23 @@ Two buttons that copy a name between an object and its data (mesh, curve and so 
 How to Use
 ----------
 
+.. pt-anim:: copy_name
+   :version: IW 1.1
+
+   Using Copy Name to sync names of objects and data blocks across multiple instances.
+
 #. Select the objects.
 #. Click **→ Data-Block** or **← Object**.
 
 Both work on every selected object. Objects without data, such as empties, are skipped.
 
-.. pt-anim:: copy_name
-   :inline:
-
-   Using Copy Name to sync names of objects and data blocks across multiple instances.
-
 Example: Name a Set of Instances
 --------------------------------
+
+.. pt-anim:: copy_name_advanced
+   :version: IW 1.1
+
+   Demonstrating a scenario similar to what is described in the workflow example above.
 
 You have dozens of linked rocks named ``Sphere.001``, ``Sphere.034`` and so on:
 
@@ -38,8 +43,3 @@ Blender doesn't allow two objects with the same name, so the rocks become ``Rock
 
 .. tip::
    Use **→ Data-Block** with one object per mesh. With several selected instances of one mesh, the mesh is renamed once for each of them, and the last one wins. For numbered names on objects and data at once, use :doc:`deeprename`.
-
-.. pt-anim:: copy_name_advanced
-   :inline:
-
-   Demonstrating a scenario similar to what is described in the workflow example above.

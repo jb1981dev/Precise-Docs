@@ -16,16 +16,16 @@ The **Apply Modifiers** operator is a powerful tool designed to permanently "bak
 The Two-Step Process
 --------------------
 
+.. pt-anim:: apply_modifiers
+   :version: IW 1.1
+
+   Applying modifiers on different object types, first a single instance group, then two groups at once
+
 To understand this tool, it's best to think of it as an automated two-step process that happens in the background:
 
 #. **Apply & Convert:** First, the operator runs a "Convert to Mesh" operation on the leader of each selected group. This bakes the visual result of the modifiers into the shared object data, affecting **all linked duplicates** of that group simultaneously.
 
 #. **Sync & Clean Up:** Immediately after, the operator automatically runs a **Modifier Sync**. Since the modifiers are now part of the base geometry, this step intelligently removes the now-redundant modifier stacks from all linked duplicates, leaving you with a clean result.
-
-.. pt-anim:: apply_modifiers
-   :inline:
-
-   Applying modifiers on different object types, first a single instance group, then two groups at once
 
 How to Use with Selections
 --------------------------

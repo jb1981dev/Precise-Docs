@@ -19,16 +19,16 @@ How to Use
 Modifier Keys
 -------------
 
+.. pt-anim:: deepdelete
+   :version: IW 1.2
+
+   Demonstration of Deep Delete in action.
+
 :kbd:`LMB`
     **Delete Selected** — removes the selected objects and automatically deletes any datablocks that no longer have any users (objects pointing to them). If other objects in the scene still use the datablock, it is preserved.
 
 :kbd:`Ctrl`
     **Delete Linked** — deletes the selected objects **and** finds every other object in the scene that shares the same datablocks, then deletes all of them together. Also cleans up orphaned datablocks afterward.
-
-.. pt-anim:: deepdelete
-   :inline:
-
-   Demonstration of Deep Delete in action. (IW v1.2)
 
 Orphaned Datablocks
 -------------------

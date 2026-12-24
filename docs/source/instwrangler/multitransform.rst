@@ -24,8 +24,9 @@ How to Use
 ----------
 
 .. pt-anim:: multitransform_setall
+   :version: IW 1.1
 
-   Set All sets position, rotation and scale at once (IW v1.0).
+   Set All sets position, rotation and scale at once.
 
 #. Select the objects.
 #. Type the values in the grid.
@@ -53,10 +54,11 @@ Relative Toggle
 * **Relative off** (absolute): objects get **exactly** the values you enter. Use it to line objects up. *Example:* ``5`` in Z position and **Set P** puts everything at a height of 5 m.
 
 .. pt-anim:: multitransform_position multitransform_rotation multitransform_scale
+   :version: IW 1.1
 
-   Position, absolute and relative (IW v1.0).
-   Rotation, absolute and relative (IW v1.0).
-   Scale, absolute and relative (IW v1.0).
+   Position, absolute and relative.
+   Rotation, absolute and relative.
+   Scale, absolute and relative.
 
 Active Leads Mode
 -----------------
@@ -72,10 +74,11 @@ With **Relative** off, the values are the active object's target, and the others
 Several :ref:`pattern demos <acdemos-patterns>` use Active Leads to twist copies around a helper object.
 
 .. pt-anim:: multitransform_activeleadspos multitransform_activeleadsrot multitransform_activeleadsscale
+   :version: IW 1.1
 
-   Moving a group around the active object (IW v1.0).
-   Rotating a group around the active object (IW v1.0).
-   Scaling a group around the active object (IW v1.0).
+   Moving a group around the active object.
+   Rotating a group around the active object.
+   Scaling a group around the active object.
 
 .. dropdown:: What if the active object is a child in the selection?
 
@@ -117,8 +120,9 @@ Hold a key while clicking a button. Every quick action is also in the button's r
      - **Reset** them
 
 .. pt-anim:: multitransform_gridoperations
+   :version: IW 1.2
 
-   Round, invert and reset on the toggle buttons (IW v1.2).
+   Round, invert and reset on the toggle buttons.
 
 .. dropdown:: What exactly do Get and Reset do on the Set buttons?
 
@@ -146,8 +150,9 @@ Right-Click Menu
 ----------------
 
 .. pt-anim:: multitransform_rightmouse
+   :version: IW 1.2
 
-   The per-field actions in the right-click menu (IW v1.2).
+   The per-field actions in the right-click menu.
 
 Right-click a Multi Transform button or field: its actions are added at the bottom of Blender's context menu. For buttons these are the quick actions above, with their key shown. For a **value field**, they act on that single value:
 

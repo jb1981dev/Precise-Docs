@@ -11,6 +11,11 @@ The **Apply Transforms** tool is one of the most powerful features of Instance W
 
 How It Works
 ------------
+.. pt-anim:: apply_transform_general
+   :version: IW 1.1
+
+   Applying transforms for rotation, scale and position on multiple instances.
+
 When you select an object and click **Apply Transforms**, the operator automatically finds every linked duplicate of that object in your entire scene (even in hidden collections) and applies the selected transforms to all of them at once. When the operation is complete, you will not see any objects visually change their position, rotation, or scale. The tool's purpose is to reset the transform *values* (e.g., setting Scale to 1.0) while ensuring the object's appearance in the scene remains exactly the same. This process is repeated for every unique object in your selection, making it a powerful batch-processing tool.
 
 In **Local View**, the operator briefly leaves it to reach instances outside it, then returns to the same local view with the same objects and view.
@@ -24,11 +29,6 @@ Next to the button, you have three toggles to control exactly which transforms a
 * ``S``: Applies the object's **Scale**.
 
 You can use any combination of these toggles. For example, you can apply the scale of several objects while leaving their unique positions and rotations untouched.
-
-.. pt-anim:: apply_transform_general
-   :inline:
-
-   Applying transforms for rotation, scale and position on multiple instances.
 
 Usage with Selections
 ---------------------

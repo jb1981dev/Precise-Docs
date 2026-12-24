@@ -17,11 +17,6 @@ How to Use
 #. Select two or more linked duplicates that you wish to separate into a new, independent group.
 #. Click the **Group Unlink** button.
 
-.. pt-anim:: groupunlink
-   :inline:
-
-   Unlinking multiple instances from the rest of their instance groups while still keeping links between each other.
-
 The Result
 ----------
 
@@ -32,7 +27,13 @@ Your selection is now an independent instance group. Modifying the geometry of o
 Practical Example
 -----------------
 
+.. pt-anim:: groupunlink
+   :version: IW 1.1
+
+   Unlinking multiple instances from the rest of their instance groups while still keeping links between each other.
+
 This tool can process multiple instance groups at once. Imagine your scene contains:
+
 * Four linked boxes: ``Box_A``, ``Box_B``, ``Box_C``, ``Box_D`` (all sharing ``BoxData``).
 * Four linked spheres: ``Sphere_A``, ``Sphere_B``, ``Sphere_C``, ``Sphere_D`` (all sharing ``SphereData``).
 

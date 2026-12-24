@@ -33,7 +33,7 @@ Accessing the Tools
 -------------------
 
 .. pt-anim:: user_interface
-   :inline:
+   :version: IW 1.2
 
    The different areas of the Instance Wrangler user interface.
 

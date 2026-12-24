@@ -16,15 +16,15 @@ Use it to try out variants of an asset in place, scatter random variations, or s
 How to Use
 ----------
 
+.. pt-anim:: cycledata
+   :version: IW 1.1
+
+   Cycling through object data on one or more objects.
+
 #. Select one or more objects.
 #. Click **Next**, **Prev** or **Random**.
 
 The choices are all data-blocks of the same type in your ``.blend`` file, in **alphabetical order**: a mesh object cycles through meshes, a curve through curves. With several objects selected, each one cycles on its own, so you can mix types.
-
-.. pt-anim:: cycledata
-   :inline:
-
-   Cycling through object data on one or more objects.
 
 Options
 -------
@@ -39,6 +39,7 @@ Filtering
 ---------
 
 .. pt-anim:: cycledata_filter
+   :version: IW 1.1
 
    Using a filter to limit the range of cycled objects.
 
@@ -79,6 +80,7 @@ Example Workflows
 -----------------
 
 .. pt-anim:: cycledata_staging
+   :version: IW 1.1
 
    Auditioning trees and rocks and using the randomize and filter functionality.
 
